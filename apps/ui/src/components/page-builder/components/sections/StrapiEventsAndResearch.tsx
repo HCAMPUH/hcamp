@@ -104,7 +104,7 @@ function EventHighlightLayout({
         <EventHighlightContent component={component} />
       </div>
       {imageUrl ? (
-        <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl sm:aspect-square sm:w-40">
+        <div className="relative size-40 shrink-0 self-center overflow-hidden rounded-xl">
           <Image
             src={imageUrl}
             alt={
@@ -113,7 +113,7 @@ function EventHighlightLayout({
               ""
             }
             fill
-            className="object-cover"
+            className="object-cover object-center"
             unoptimized
           />
         </div>
