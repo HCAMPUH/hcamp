@@ -131,6 +131,7 @@ function buildCsp({
     // document remains responsible for its own scripts and media policy.
     [
       "frame-src 'self'",
+      "https://www.google.com/maps/",
       "https://www.google.com/recaptcha/",
       "https://recaptcha.google.com/recaptcha/",
       "https://player.vimeo.com",
