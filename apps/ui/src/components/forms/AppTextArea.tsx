@@ -63,7 +63,7 @@ export function AppTextArea({
                   )
                 }}
                 className={cn(
-                  "border-input w-full ease-in-out",
+                  "w-full border-neutral-500 ease-in-out",
                   {
                     "border-red-600": fieldState.invalid,
                   },
