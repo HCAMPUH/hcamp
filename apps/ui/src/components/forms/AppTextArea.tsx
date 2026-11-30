@@ -15,7 +15,10 @@ import { Textarea } from "@/components/ui/textarea"
 import { sanitizeTextInput } from "@/lib/sanitize"
 import { cn } from "@/lib/styles"
 
-type Props = Omit<React.InputHTMLAttributes<HTMLInputElement>, "className"> & {
+type Props = Omit<
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "className"
+> & {
   readonly name: string
   readonly label?: React.ReactNode
   readonly containerClassName?: string
@@ -49,6 +52,7 @@ export function AppTextArea({
             <FormControl>
               <Textarea
                 {...field}
+                {...nativeProps}
                 value={field.value ?? ""}
                 onChange={(event) => {
                   field.onChange(

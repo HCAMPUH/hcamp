@@ -119,10 +119,9 @@ function ContactFormFields({
         />
         <AppTextArea
           name="message"
-          type="text"
           required
           label={t("message")}
-          aria-label="contact-message"
+          aria-label={t("message")}
         />
         <AppCheckbox
           name="newsletter"
