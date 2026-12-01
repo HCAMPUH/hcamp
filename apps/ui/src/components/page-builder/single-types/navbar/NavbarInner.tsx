@@ -1,7 +1,7 @@
 import "server-only"
 
 import type { Data } from "@repo/strapi-types"
-import { Siren } from "lucide-react"
+import { Cross } from "lucide-react"
 import type { Locale } from "next-intl"
 
 import { Container } from "@/components/elementary/Container"
@@ -79,7 +79,7 @@ export function NavbarInner({
                       "bg-brand-red hover:bg-brand-red/90 text-white hover:text-white"
                   )}
                 >
-                  <Siren
+                  <Cross
                     className="size-5 shrink-0 text-current xl:hidden"
                     aria-hidden="true"
                   />
