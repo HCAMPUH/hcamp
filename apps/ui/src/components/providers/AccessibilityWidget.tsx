@@ -68,11 +68,10 @@ function hideFloatingButton() {
       }
     }
 
-    @supports not (overflow: clip) {
-      #a11y-widget .modal,
-      .modal {
-        overflow: hidden !important;
-      }
+    #a11y-widget .modal,
+    .modal {
+      overflow: hidden !important;
+      overflow: clip !important;
     }
 
     button[aria-label="Open Accessibility Widget"] {
