@@ -24,10 +24,15 @@ function fixVendorPropertyPrefixes(shadowRoot: ShadowRoot) {
     }
 
     fixedStyleElements.add(style)
-    const fixedCss = originalCss.replaceAll(
-      /(^|[;{])(\s*)webkit-(user-select|appearance)(\s*:)/g,
-      "$1$2-webkit-$3$4"
-    )
+    const fixedCss = originalCss
+      .replaceAll(
+        /(^|[;{])(\s*)webkit-(user-select|appearance)(\s*:)/g,
+        "$1$2-webkit-$3$4"
+      )
+      .replaceAll(
+        /(^|[;{])(\s*)(backdrop-filter)(\s*:\s*[^;}]+;?)/g,
+        "$1$2-webkit-$3$4$2$3$4"
+      )
     if (fixedCss !== originalCss) {
       style.textContent = fixedCss
     }
