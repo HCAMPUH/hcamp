@@ -22,6 +22,7 @@ export const API_ENDPOINTS: Partial<Record<UID.ContentType, string>> = {
   "api::pledge.pledge": "/pledges",
   "api::redirect.redirect": "/redirects",
   "api::post.post": "/posts",
+  "api::seo-configuration.seo-configuration": "/seo-configuration",
 } as const
 
 export default abstract class BaseStrapiClient {

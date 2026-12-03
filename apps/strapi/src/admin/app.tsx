@@ -4,7 +4,12 @@ import type { StrapiApp } from "@strapi/strapi/admin"
 
 import "@repo/design-system/styles.css"
 
-import { defaultCkEditorConfig, simpleCkEditorConfig } from "./ckeditor/configs"
+// eslint-disable-next-line import-x/order
+import {
+  defaultCkEditorConfig,
+  descriptionCkEditorConfig,
+  titleCkEditorConfig,
+} from "./ckeditor/configs"
 import DataRevalidate from "./extensions/DataRevalidate"
 import Hierarchy from "./extensions/Hierarchy"
 
@@ -130,6 +135,12 @@ export default {
       id: "cdn-cache",
     })
 
-    setPluginConfig({ presets: [defaultCkEditorConfig, simpleCkEditorConfig] })
+    setPluginConfig({
+      presets: [
+        defaultCkEditorConfig,
+        descriptionCkEditorConfig,
+        titleCkEditorConfig,
+      ],
+    })
   },
 }
