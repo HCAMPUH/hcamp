@@ -16,6 +16,24 @@
   color: var(--ck-color-mention-text);
 }
 
+.ck-content a {
+  color: var(--color-link) !important;
+  text-decoration-line: none;
+}
+
+.ck-content a:hover,
+.ck-content a:focus-visible {
+  color: var(--color-link-hover) !important;
+  text-decoration-line: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ck-content a:focus-visible {
+  border-radius: 0.125rem;
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
 /* Keep the viewer toolbar inside the flipbook instead of fixing it to the viewport. */
 .ck-pdf-flipbook-viewer .fixed.bottom-0 {
   background: transparent !important;
@@ -926,22 +944,17 @@
 }
 
 .ck-content .media {
+  aspect-ratio: 16 / 9;
   clear: both;
   display: block;
   margin: 0.9em 0;
-  min-width: 15em;
-}
-
-.ck-editor-rich-text-page .media,
-.ck-editor-rich-text-blog .media {
-  aspect-ratio: 16 / 9;
+  max-width: 100%;
   min-width: 0;
   position: relative;
   width: 100%;
 }
 
-.ck-editor-rich-text-page .media iframe,
-.ck-editor-rich-text-blog .media iframe {
+.ck-content .media iframe {
   border: 0;
   height: 100%;
   left: 0;
@@ -950,8 +963,7 @@
   width: 100%;
 }
 
-.ck-editor-rich-text-page .media > .ck-video-placeholder,
-.ck-editor-rich-text-blog .media > .ck-video-placeholder {
+.ck-content .media > .ck-video-placeholder {
   height: auto;
   inset: 0;
   position: absolute;
@@ -1067,16 +1079,21 @@
   }
 }
 
-.ck-content .ck-layout-grid .media {
+.ck-content .ck-layout-grid > .row > .col-md > .media {
   aspect-ratio: 16 / 9;
   margin: 0.9em auto;
+  max-width: 100%;
   min-width: 0;
   position: relative;
-  width: 100%;
+  width: 100% !important;
 }
 
-.ck-content .ck-layout-grid .media iframe,
-.ck-content .ck-layout-grid .media > .ck-video-placeholder {
+.ck-content .ck-layout-grid > .row > .col-md > .media iframe,
+.ck-content .ck-layout-grid
+  > .row
+  > .col-md
+  > .media
+  > .ck-video-placeholder {
   border: 0;
   height: 100%;
   inset: 0;
@@ -1084,7 +1101,11 @@
   width: 100%;
 }
 
-.ck-content .ck-layout-grid .media > div[data-oembed-url] {
+.ck-content .ck-layout-grid
+  > .row
+  > .col-md
+  > .media
+  > div[data-oembed-url] {
   height: 100%;
   width: 100%;
 }
