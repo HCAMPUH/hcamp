@@ -1069,6 +1069,7 @@
 
 .ck-content .ck-layout-grid .media {
   aspect-ratio: 16 / 9;
+  margin: 0.9em auto;
   min-width: 0;
   position: relative;
   width: 100%;
