@@ -133,23 +133,35 @@ export async function fetchSeo(
   locale: Locale
 ) {
   try {
-    const params = {
+    if (uid === "api::post.post") {
+      const localizationFields: ["locale"] = ["locale"]
+
+      return await PublicStrapiClient.fetchOneBySlug(uid, identifier, {
+        locale,
+        status: "published",
+        populate: {
+          seo: "smart",
+          localizations: {
+            fields: localizationFields,
+            filters: { publishedAt: { $notNull: true } },
+          },
+        },
+      })
+    }
+
+    const localizationFields: ["locale", "fullPath"] = ["locale", "fullPath"]
+
+    return await PublicStrapiClient.fetchOneByFullPath(uid, identifier, {
       locale,
       status: "published",
       populate: {
         seo: "smart",
         localizations: {
-          fields: ["locale", "fullPath"],
+          fields: localizationFields,
           filters: { publishedAt: { $notNull: true } },
         },
       },
-    } as const
-
-    if (uid === "api::post.post") {
-      return await PublicStrapiClient.fetchOneBySlug(uid, identifier, params)
-    }
-
-    return await PublicStrapiClient.fetchOneByFullPath(uid, identifier, params)
+    })
   } catch (e: unknown) {
     logNonBlockingError({
       message: `Error fetching SEO for '${uid}' with identifier '${identifier}' for locale '${locale}'`,

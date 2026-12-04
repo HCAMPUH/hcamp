@@ -4,7 +4,6 @@ import type { Locale } from "next-intl"
 
 import { metaRobots } from "@/lib/metadata/constants"
 import { createPublicFullPath, isValidLocale, routing } from "@/lib/navigation"
-import type { StrapiLocalization } from "@/types/api"
 import type { NextMetadataTwitterCard, SocialMetadata } from "@/types/general"
 
 export const preprocessSocialMetadata = (
@@ -98,6 +97,7 @@ export const getMetaAlternates = ({
   // a different slug or parent hierarchy, so use its own fullPath.
   for (const localization of localizations ?? []) {
     if (
+      typeof localization.locale !== "string" ||
       !isValidLocale(localization.locale) ||
       !localization.fullPath ||
       localization.locale === locale
