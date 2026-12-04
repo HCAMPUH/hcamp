@@ -944,17 +944,22 @@
 }
 
 .ck-content .media {
-  aspect-ratio: 16 / 9;
   clear: both;
   display: block;
   margin: 0.9em 0;
-  max-width: 100%;
+  min-width: 15em;
+}
+
+.ck-editor-rich-text-page .media,
+.ck-editor-rich-text-blog .media {
+  aspect-ratio: 16 / 9;
   min-width: 0;
   position: relative;
   width: 100%;
 }
 
-.ck-content .media iframe {
+.ck-editor-rich-text-page .media iframe,
+.ck-editor-rich-text-blog .media iframe {
   border: 0;
   height: 100%;
   left: 0;
@@ -963,7 +968,8 @@
   width: 100%;
 }
 
-.ck-content .media > .ck-video-placeholder {
+.ck-editor-rich-text-page .media > .ck-video-placeholder,
+.ck-editor-rich-text-blog .media > .ck-video-placeholder {
   height: auto;
   inset: 0;
   position: absolute;
