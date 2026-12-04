@@ -16,6 +16,24 @@
   color: var(--ck-color-mention-text);
 }
 
+.ck-content a {
+  color: var(--color-link) !important;
+  text-decoration-line: none;
+}
+
+.ck-content a:hover,
+.ck-content a:focus-visible {
+  color: var(--color-link-hover) !important;
+  text-decoration-line: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ck-content a:focus-visible {
+  border-radius: 0.125rem;
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
 /* Keep the viewer toolbar inside the flipbook instead of fixing it to the viewport. */
 .ck-pdf-flipbook-viewer .fixed.bottom-0 {
   background: transparent !important;
@@ -926,22 +944,17 @@
 }
 
 .ck-content .media {
+  aspect-ratio: 16 / 9;
   clear: both;
   display: block;
   margin: 0.9em 0;
-  min-width: 15em;
-}
-
-.ck-editor-rich-text-page .media,
-.ck-editor-rich-text-blog .media {
-  aspect-ratio: 16 / 9;
+  max-width: 100%;
   min-width: 0;
   position: relative;
   width: 100%;
 }
 
-.ck-editor-rich-text-page .media iframe,
-.ck-editor-rich-text-blog .media iframe {
+.ck-content .media iframe {
   border: 0;
   height: 100%;
   left: 0;
@@ -950,8 +963,7 @@
   width: 100%;
 }
 
-.ck-editor-rich-text-page .media > .ck-video-placeholder,
-.ck-editor-rich-text-blog .media > .ck-video-placeholder {
+.ck-content .media > .ck-video-placeholder {
   height: auto;
   inset: 0;
   position: absolute;
@@ -1043,6 +1055,7 @@
   box-sizing: border-box;
   flex: 0 0 100%;
   max-width: 100%;
+  min-width: 0;
   padding-left: 0.75rem;
   padding-right: 0.75rem;
 }
@@ -1051,6 +1064,7 @@
   box-sizing: border-box;
   flex: 0 0 100%;
   max-width: 100%;
+  min-width: 0;
   padding-left: 0.75rem;
   padding-right: 0.75rem;
 }
@@ -1063,6 +1077,37 @@
   .ck-content .ck-layout-grid > .row > .col-md[style] {
     flex: 0 0 var(--ck-layout-column-width);
   }
+}
+
+.ck-content .ck-layout-grid > .row > .col-md > .media {
+  aspect-ratio: 16 / 9;
+  margin: 0.9em auto;
+  max-width: 100%;
+  min-width: 0;
+  position: relative;
+  width: 100% !important;
+}
+
+.ck-content .ck-layout-grid > .row > .col-md > .media iframe,
+.ck-content .ck-layout-grid
+  > .row
+  > .col-md
+  > .media
+  > .ck-video-placeholder {
+  border: 0;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.ck-content .ck-layout-grid
+  > .row
+  > .col-md
+  > .media
+  > div[data-oembed-url] {
+  height: 100%;
+  width: 100%;
 }
 
 .ck-content .page-break {
@@ -1152,13 +1197,8 @@
 }
 
 .ck-content figure.table.table-rounded {
+  overflow: hidden;
   overflow: clip;
-}
-
-@supports not (overflow: clip) {
-  .ck-content figure.table.table-rounded {
-    overflow: hidden;
-  }
 }
 
 .ck-content figure.table.table-rounded > table
@@ -1307,4 +1347,103 @@
   height: 100%;
   object-fit: contain;
   width: 100%;
+}
+
+/**
+ * CKEditor 48 alignment classes (copied from ckeditor5@48.5.3 content styles).
+ *
+ * From 48, table and media alignment are saved as classes instead of inline
+ * styles. Content saved by CKEditor 47 keeps its inline styles and needs no
+ * rules. These are scoped to `.ck-editor-ui` too, because that is the wrapper
+ * `CkEditorRenderer` puts around the stored HTML on the frontend.
+ */
+:root {
+  --ck-content-table-style-spacing: 1.5em;
+  --ck-content-media-style-spacing: 1.5em;
+}
+
+/*
+ * Auto margins only center or block-align a figure that shrinks to its
+ * content. `.ck-content` already makes every `figure.table` a table box. On
+ * the frontend, apply that only to block-aligned tables, so unaligned tables
+ * keep their current full-width layout.
+ */
+.ck-editor-ui figure.table.table-style-align-center:not(.layout-table),
+.ck-editor-ui figure.table.table-style-block-align-left:not(.layout-table),
+.ck-editor-ui figure.table.table-style-block-align-right:not(.layout-table) {
+  display: table;
+}
+
+.ck-content .table.table-style-align-left,
+.ck-editor-ui .table.table-style-align-left {
+  float: left;
+  margin-right: var(--ck-content-table-style-spacing);
+}
+
+.ck-content .table.table-style-align-right,
+.ck-editor-ui .table.table-style-align-right {
+  float: right;
+  margin-left: var(--ck-content-table-style-spacing);
+}
+
+.ck-content .table.table-style-align-center,
+.ck-editor-ui .table.table-style-align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ck-content .table.table-style-block-align-left,
+.ck-editor-ui .table.table-style-block-align-left {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.ck-content .table.table-style-block-align-right,
+.ck-editor-ui .table.table-style-block-align-right {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.ck-content .media.media_resized,
+.ck-editor-ui .media.media_resized {
+  box-sizing: border-box;
+  max-width: 100%;
+  display: block;
+}
+
+.ck-content .media.media_resized > div[data-oembed-url],
+.ck-editor-ui .media.media_resized > div[data-oembed-url] {
+  width: 100%;
+}
+
+.ck-content .media.media-style-align-left,
+.ck-content .media.media-style-align-right,
+.ck-editor-ui .media.media-style-align-left,
+.ck-editor-ui .media.media-style-align-right {
+  clear: none;
+  width: 100%;
+}
+
+.ck-content .media.media-style-align-left,
+.ck-editor-ui .media.media-style-align-left {
+  float: left;
+  margin-right: var(--ck-content-media-style-spacing);
+}
+
+.ck-content .media.media-style-align-right,
+.ck-editor-ui .media.media-style-align-right {
+  float: right;
+  margin-left: var(--ck-content-media-style-spacing);
+}
+
+.ck-content .media.media-style-block-align-left,
+.ck-editor-ui .media.media-style-block-align-left {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.ck-content .media.media-style-block-align-right,
+.ck-editor-ui .media.media-style-block-align-right {
+  margin-left: auto;
+  margin-right: 0;
 }

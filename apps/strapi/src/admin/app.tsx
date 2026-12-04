@@ -2,12 +2,14 @@ import { setPluginConfig } from "@_sh/strapi-plugin-ckeditor"
 import { Cloud } from "@strapi/icons"
 import type { StrapiApp } from "@strapi/strapi/admin"
 
-// eslint-disable-next-line import-x/order
-import { cs } from "./cs"
 import "@repo/design-system/styles.css"
 
 // eslint-disable-next-line import-x/order
-import { defaultCkEditorConfig, simpleCkEditorConfig } from "./ckeditor/configs"
+import {
+  defaultCkEditorConfig,
+  descriptionCkEditorConfig,
+  titleCkEditorConfig,
+} from "./ckeditor/configs"
 import DataRevalidate from "./extensions/DataRevalidate"
 import Hierarchy from "./extensions/Hierarchy"
 
@@ -50,9 +52,9 @@ function registerComponentDeleteConfirmation() {
 
 export default {
   config: {
-    locales: ["en", "cs"],
-    translations: {
-      cs,
+    locales: ["en"],
+    notifications: {
+      releases: false,
     },
   },
   async bootstrap(app: StrapiApp) {
@@ -133,6 +135,12 @@ export default {
       id: "cdn-cache",
     })
 
-    setPluginConfig({ presets: [defaultCkEditorConfig, simpleCkEditorConfig] })
+    setPluginConfig({
+      presets: [
+        defaultCkEditorConfig,
+        descriptionCkEditorConfig,
+        titleCkEditorConfig,
+      ],
+    })
   },
 }

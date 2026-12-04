@@ -687,7 +687,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         "sections.statistics",
         "sections.features-list",
         "sections.cta-banner",
-        "utilities.ck-editor-text",
+        "utilities.ck-editor-content",
         "sections.post-list",
         "sections.events-and-research",
         "sections.card",
@@ -803,7 +803,7 @@ export interface ApiPostPost extends Struct.CollectionTypeSchema {
         "sections.statistics",
         "sections.features-list",
         "sections.cta-banner",
-        "utilities.ck-editor-text",
+        "utilities.ck-editor-content",
         "sections.card",
         "sections.tabs",
         "sections.table",
@@ -861,6 +861,42 @@ export interface ApiRedirectRedirect extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private
     publishedAt: Schema.Attribute.DateTime
     source: Schema.Attribute.String & Schema.Attribute.Required
+    updatedAt: Schema.Attribute.DateTime
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private
+  }
+}
+
+export interface ApiSeoConfigurationSeoConfiguration
+  extends Struct.SingleTypeSchema {
+  collectionName: "seo_configurations"
+  info: {
+    displayName: "SEO Configuration"
+    pluralName: "seo-configurations"
+    singularName: "seo-configuration"
+  }
+  options: {
+    draftAndPublish: false
+  }
+  attributes: {
+    createdAt: Schema.Attribute.DateTime
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private
+    globalMetadata: Schema.Attribute.Component<
+      "seo-utilities.global-metadata",
+      false
+    >
+    locale: Schema.Attribute.String & Schema.Attribute.Private
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::seo-configuration.seo-configuration"
+    > &
+      Schema.Attribute.Private
+    publishedAt: Schema.Attribute.DateTime
+    robotsConfiguration: Schema.Attribute.Component<
+      "seo-utilities.robots-configuration",
+      false
+    >
     updatedAt: Schema.Attribute.DateTime
     updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private
@@ -1903,6 +1939,7 @@ declare module "@strapi/strapi" {
       "api::pledge.pledge": ApiPledgePledge
       "api::post.post": ApiPostPost
       "api::redirect.redirect": ApiRedirectRedirect
+      "api::seo-configuration.seo-configuration": ApiSeoConfigurationSeoConfiguration
       "api::subscriber.subscriber": ApiSubscriberSubscriber
       "plugin::content-releases.release": PluginContentReleasesRelease
       "plugin::content-releases.release-action": PluginContentReleasesReleaseAction

@@ -1,11 +1,12 @@
 import type { Model } from "@strapi/database"
-import type { UID } from "@strapi/strapi"
+
+export type PreviewContentTypeUID = "api::page.page" | "api::post.post"
 
 export type StrapiPreviewConfig = {
   enabled: boolean
   previewSecret?: string
   clientUrl?: string
-  enabledContentTypeUids: UID.CollectionType[]
+  enabledContentTypeUids: PreviewContentTypeUID[]
 }
 
 export type LifecycleEventType<T extends keyof Model["lifecycles"]> =
