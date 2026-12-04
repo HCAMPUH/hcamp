@@ -1,6 +1,9 @@
 import type { UID } from "@strapi/strapi"
 
-import type { StrapiPreviewConfig } from "../types/internals"
+import type {
+  PreviewContentTypeUID,
+  StrapiPreviewConfig,
+} from "../types/internals"
 import { microsoftSSOProvider } from "./auth-providers"
 
 export default ({ env }) => {
@@ -35,11 +38,12 @@ export default ({ env }) => {
       config: {
         allowedOrigins: env("CLIENT_URL"),
         handler: async (
-          uid: UID.CollectionType,
+          uid: UID.CollectionType | PreviewContentTypeUID,
           { documentId, locale, status }
         ) => {
           // Fetch the complete document from Strapi
           if (
+            (uid !== "api::page.page" && uid !== "api::post.post") ||
             !strapiPreviewConfig.enabledContentTypeUids.includes(uid) ||
             typeof strapiPreviewConfig.previewSecret !== "string" ||
             typeof strapiPreviewConfig.clientUrl !== "string"

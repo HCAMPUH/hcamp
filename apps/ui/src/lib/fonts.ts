@@ -1,4 +1,4 @@
-import { Roboto } from "next/font/google"
+import localFont from "next/font/local"
 
 export const fontInter = localFont({
   src: "../assets/fonts/inter-latin.woff2",

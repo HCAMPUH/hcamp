@@ -1,7 +1,7 @@
 import { normalizePageFullPath } from "@repo/shared-data"
-import type { Core, UID } from "@strapi/strapi"
+import type { Core } from "@strapi/strapi"
 
-const PAGE_UID = "api::page.page" satisfies UID.CollectionType
+const PAGE_UID = "api::page.page"
 
 /**
  * Document Service middleware that stamps `fullPath` on never-published

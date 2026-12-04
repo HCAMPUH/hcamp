@@ -645,6 +645,20 @@ export interface SeoUtilitiesSocialIcons extends Struct.ComponentSchema {
   }
 }
 
+export interface SeoUtilitiesTwitterConfiguration
+  extends Struct.ComponentSchema {
+  collectionName: "components_seo_utilities_twitter_configurations"
+  info: {
+    description: "Account metadata shared by all pages and locales."
+    displayName: "Twitter/X Configuration"
+  }
+  attributes: {
+    creator: Schema.Attribute.String
+    creatorId: Schema.Attribute.String
+    siteId: Schema.Attribute.String
+  }
+}
+
 export interface SharedAboutPartner extends Struct.ComponentSchema {
   collectionName: "components_shared_about_partners"
   info: {
@@ -665,20 +679,6 @@ export interface SharedAboutResource extends Struct.ComponentSchema {
     description: Schema.Attribute.Text & Schema.Attribute.Required
     link: Schema.Attribute.Component<"utilities.link", false>
     title: Schema.Attribute.String & Schema.Attribute.Required
-  }
-}
-
-export interface SeoUtilitiesTwitterConfiguration
-  extends Struct.ComponentSchema {
-  collectionName: "components_seo_utilities_twitter_configurations"
-  info: {
-    description: "Account metadata shared by all pages and locales."
-    displayName: "Twitter/X Configuration"
-  }
-  attributes: {
-    creator: Schema.Attribute.String
-    creatorId: Schema.Attribute.String
-    siteId: Schema.Attribute.String
   }
 }
 

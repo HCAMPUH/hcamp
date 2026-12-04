@@ -44,7 +44,13 @@ export async function getMetadataFromStrapi({
 
   const [configuration, response] = await Promise.all([
     fetchGlobalMetadata(),
-    fullPath ? fetchSeo(uid, fullPath, locale) : undefined,
+    fullPath
+      ? fetchSeo(
+          uid,
+          uid === "api::post.post" ? (slug ?? null) : fullPath,
+          locale
+        )
+      : undefined,
   ])
   const applicationName = configuration?.applicationName?.trim()
   // Title priority: social override → SEO title → page title → applicationName.
@@ -117,15 +123,10 @@ function mapStrapiMetadata(
   uid: Extract<
     UID.ContentType,
     "api::page.page" | "api::post.post"
-  > = "api::page.page"
+  > = "api::page.page",
   response?: Awaited<ReturnType<typeof fetchSeo>>
 ) {
   const forbidIndexing = !isProduction()
-  const res = await fetchSeo(
-    uid,
-    uid === "api::post.post" ? (slug ?? null) : (fullPath ?? null),
-    locale
-  )
 
   const { seo, localizations } = response?.data || {}
 

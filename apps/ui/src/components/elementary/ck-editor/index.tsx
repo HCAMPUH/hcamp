@@ -23,7 +23,7 @@ function CkEditorRenderer({
   locale?: Locale
 }) {
   // The locale hook must run before the content guard to preserve hook order.
-  // eslint-disable-next-line unicorn/no-declarations-before-early-exit
+
   const currentLocale = useLocale()
 
   if (!htmlContent) return null
@@ -44,12 +44,14 @@ function CkEditorRenderer({
   return htmlContent ? (
     <VideoLightbox>
       <PdfFlipbookRenderer>
-        <div
-          className={cn("ck-editor-ui", className)}
-          dangerouslySetInnerHTML={{
-            __html: processHtmlContent(htmlContent, locale),
-          }}
-        />
+        <div className={cn("ck-editor-ui", className)}>
+          <div
+            className="ck-content"
+            dangerouslySetInnerHTML={{
+              __html: processHtmlContent(htmlContent, locale),
+            }}
+          />
+        </div>
       </PdfFlipbookRenderer>
     </VideoLightbox>
   ) : null
