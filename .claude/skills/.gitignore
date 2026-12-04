@@ -1,3 +1,5 @@
 # pnpm
+/dotenv
+/dotenvx
 /table-state
 # pnpm end

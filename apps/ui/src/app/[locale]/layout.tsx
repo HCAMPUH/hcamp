@@ -88,10 +88,6 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
     >
       <head>
-        <Script
-          src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-          strategy="beforeInteractive"
-        />
         <Script id="csr-config" strategy="beforeInteractive">
           {`
          // Keep Zod from probing or using Function() under the strict CSP.
