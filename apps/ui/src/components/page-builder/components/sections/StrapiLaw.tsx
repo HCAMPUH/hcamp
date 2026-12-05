@@ -31,13 +31,13 @@ export function StrapiLaw({
         <div className="relative z-10 max-w-4xl">
           {badge && (
             <div className="border-brand-amber-border bg-brand-amber-background text-brand-amber-foreground mb-5 inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1">
-              <Gavel aria-hidden="true" className="size-4 shrink-0" />
+              <Gavel aria-hidden="true" className="size-3 shrink-0" />
               <Typography
                 tag="p"
-                variant="medium"
+                variant="small"
                 textColor="black"
                 fontWeight="semiBold"
-                className="text-brand-amber-foreground dark:text-brand-amber-foreground"
+                className="text-brand-amber-foreground dark:text-brand-amber-foreground mb-0 tracking-[0.12em] uppercase"
               >
                 {badge}
               </Typography>
@@ -47,10 +47,10 @@ export function StrapiLaw({
           <Typography
             id={`law-title-${component.id}`}
             tag="h2"
-            variant="heading1"
+            variant="heading2"
             textColor="white"
-            fontWeight="bold"
-            className="max-w-3xl dark:text-white"
+            fontWeight="extraBold"
+            className="max-w-3xl !text-3xl leading-tight dark:text-white"
           >
             {title}
           </Typography>
