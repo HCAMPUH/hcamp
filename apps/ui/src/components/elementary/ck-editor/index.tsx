@@ -17,15 +17,13 @@ function CkEditorRenderer({
   htmlContent,
   className,
   locale: passedLocale,
-  variant = "page",
 }: {
   htmlContent?: string | null
   className?: string
   locale?: Locale
-  variant?: "page" | "blog"
 }) {
   // The locale hook must run before the content guard to preserve hook order.
-  // eslint-disable-next-line unicorn/no-declarations-before-early-exit
+
   const currentLocale = useLocale()
 
   if (!htmlContent) return null
@@ -43,22 +41,20 @@ function CkEditorRenderer({
     return transformers.reduce((result, transform) => transform(result), html)
   }
 
-  return (
+  return htmlContent ? (
     <VideoLightbox>
       <PdfFlipbookRenderer>
-        <div
-          className={cn(
-            "ck-content",
-            `ck-editor-rich-text-${variant}`,
-            className
-          )}
-          dangerouslySetInnerHTML={{
-            __html: processHtmlContent(htmlContent, locale),
-          }}
-        />
+        <div className={cn("ck-editor-ui", className)}>
+          <div
+            className="ck-content"
+            dangerouslySetInnerHTML={{
+              __html: processHtmlContent(htmlContent, locale),
+            }}
+          />
+        </div>
       </PdfFlipbookRenderer>
     </VideoLightbox>
-  )
+  ) : null
 }
 
 export default CkEditorRenderer
