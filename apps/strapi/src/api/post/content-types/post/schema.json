@@ -66,6 +66,7 @@
         "sections.statistics",
         "sections.features-list",
         "sections.cta-banner",
+        "utilities.ck-editor-content",
         "sections.card",
         "sections.tabs",
         "sections.table",
