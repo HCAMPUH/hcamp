@@ -27,6 +27,7 @@ import MockedStrapiHcampHero from "@/app/[locale]/dev/showcase/components/strapi
 import MockedStrapiHeadingWithCTAButton from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiHeadingWithCTAButton"
 import MockedStrapiHero from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiHero"
 import MockedStrapiImageWithCTAButton from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiImageWithCTAButton"
+import MockedStrapiLaw from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiLaw"
 import MockedStrapiLeadership from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiLeadership"
 import MockedStrapiNewsletterForm from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiNewsletterForm"
 import MockedStrapiPledge from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiPledge"
@@ -202,6 +203,14 @@ export const showcaseItems = [
     kind: "component",
     component: MockedStrapiCTABanner,
     description: "Short banner with a call-to-action and link",
+  },
+  {
+    id: "law",
+    label: "Law",
+    kind: "component",
+    component: MockedStrapiLaw,
+    description:
+      "Legal requirements presented with a badge, numbered guidance cards, and action links",
   },
   {
     id: "features-list",

@@ -697,6 +697,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         "sections.portals",
         "sections.about",
         "sections.leadership",
+        "sections.law",
       ]
     > &
       Schema.Attribute.SetPluginOptions<{

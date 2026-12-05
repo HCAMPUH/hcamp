@@ -427,6 +427,21 @@ export interface SectionsImageWithCtaButton extends Struct.ComponentSchema {
   }
 }
 
+export interface SectionsLaw extends Struct.ComponentSchema {
+  collectionName: "components_sections_laws"
+  info: {
+    displayName: "Law"
+    icon: "shield"
+  }
+  attributes: {
+    badge: Schema.Attribute.String
+    description: Schema.Attribute.Text
+    links: Schema.Attribute.Component<"utilities.link", true>
+    requirements: Schema.Attribute.Component<"shared.law-requirement", true>
+    title: Schema.Attribute.String & Schema.Attribute.Required
+  }
+}
+
 export interface SectionsLeadership extends Struct.ComponentSchema {
   collectionName: "components_sections_leaderships"
   info: {
@@ -737,6 +752,17 @@ export interface SharedImageWithTitleAndDescription
   }
 }
 
+export interface SharedLawRequirement extends Struct.ComponentSchema {
+  collectionName: "components_shared_law_requirements"
+  info: {
+    displayName: "Law Requirement"
+  }
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required
+    title: Schema.Attribute.String & Schema.Attribute.Required
+  }
+}
+
 export interface SharedLeadershipCategory extends Struct.ComponentSchema {
   collectionName: "components_shared_leadership_categories"
   info: {
@@ -1028,6 +1054,7 @@ declare module "@strapi/strapi" {
       "sections.heading-with-cta-button": SectionsHeadingWithCtaButton
       "sections.hero": SectionsHero
       "sections.image-with-cta-button": SectionsImageWithCtaButton
+      "sections.law": SectionsLaw
       "sections.leadership": SectionsLeadership
       "sections.portals": SectionsPortals
       "sections.post-list": SectionsPostList
@@ -1049,6 +1076,7 @@ declare module "@strapi/strapi" {
       "shared.figure": SharedFigure
       "shared.image-with-config": SharedImageWithConfig
       "shared.image-with-title-and-description": SharedImageWithTitleAndDescription
+      "shared.law-requirement": SharedLawRequirement
       "shared.leadership-category": SharedLeadershipCategory
       "shared.portal-course": SharedPortalCourse
       "shared.portal-responsibility": SharedPortalResponsibility

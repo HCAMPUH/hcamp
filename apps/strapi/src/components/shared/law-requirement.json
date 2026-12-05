@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_law_requirements",
+  "info": {
+    "displayName": "Law Requirement"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Enter the title without a leading number; numbering is generated automatically."
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -86,7 +86,8 @@
         "sections.accordion",
         "sections.portals",
         "sections.about",
-        "sections.leadership"
+        "sections.leadership",
+        "sections.law"
       ]
     },
     "children": {
