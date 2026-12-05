@@ -95,10 +95,10 @@ const FormLabel = React.forwardRef<
 
   return (
     <Label
-      {...props}
       ref={ref}
       className={cn(error && "text-destructive", className)}
       htmlFor={formItemId}
+      {...props}
     />
   )
 })
@@ -112,13 +112,13 @@ const FormControl = React.forwardRef<
 
   return (
     <Slot
-      {...props}
       ref={ref}
       id={formItemId}
       aria-describedby={
         error ? `${formDescriptionId} ${formMessageId}` : formDescriptionId
       }
       aria-invalid={!!error}
+      {...props}
     />
   )
 })

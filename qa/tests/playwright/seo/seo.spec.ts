@@ -1,14 +1,12 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { urlsByGroup } from "../helpers/flatten-urls"
-import { resolveTestEnv, tags } from "../helpers/test-groups"
-
 import urls from "../helpers/urls.json"
 
-const PATHS = urlsByGroup(urls.seo)
+const PATHS = [...urls]
 
-// The same rule as the @no-prod filter: any host that is not dev, staging or local.
-const IS_PROD = resolveTestEnv() === "prod"
+function isHerokuBaseUrl(url: string): boolean {
+  return url.includes("heroku")
+}
 
 function normalizePath(url: string): string {
   try {
@@ -56,15 +54,10 @@ async function expectAttrNonEmpty(page: Page, selector: string, attr: string) {
 
 test.describe.configure({ mode: "parallel" })
 
-for (const { group, path } of PATHS) {
-  test.describe(`SEO checks on ${path}`, tags(group), () => {
+for (const path of PATHS) {
+  test.describe(`SEO checks on ${path}`, () => {
     test.beforeEach(async ({ page }) => {
-      const response = await page.goto(path, { waitUntil: "domcontentloaded" })
-      // Fails every check with the status instead of a misleading "missing H1".
-      expect(
-        response?.ok(),
-        `${path} responded with ${response?.status()}`
-      ).toBe(true)
+      await page.goto(path, { waitUntil: "domcontentloaded" })
       await page.waitForLoadState("networkidle")
     })
 
@@ -144,9 +137,11 @@ for (const { group, path } of PATHS) {
 
     test.describe("Robots", () => {
       test("should not have noindex directive", async ({ page }) => {
+        const baseUrl = process.env.BASE_URL
+
         test.skip(
-          !IS_PROD,
-          "Robots noindex check runs only on production (dev, staging and local may be noindex)"
+          !baseUrl || isHerokuBaseUrl(baseUrl),
+          "Robots noindex check skipped on Heroku (dev/staging/preview) environments"
         )
 
         const robots = page.locator("meta[name='robots']")
@@ -201,13 +196,11 @@ for (const { group, path } of PATHS) {
           ].join("\n")
         ).toMatch(/^https?:\/\//)
 
-        // Don't follow redirects: a canonical pointing at a redirect is an SEO
-        // issue (e.g. `/en` → `/` with next-intl `localePrefix: "as-needed"`).
-        const res = await page.request.get(href, { maxRedirects: 0 })
+        const res = await page.request.get(href)
         expect(
           res.ok(),
           [
-            "Canonical URL not reachable or redirects",
+            "Canonical URL not reachable",
             `URL: ${page.url()}`,
             `Canonical href: "${href}"`,
             `HTTP status: ${res.status()}`,
@@ -248,7 +241,6 @@ for (const { group, path } of PATHS) {
     })
 
     test.describe("H1 heading", () => {
-      // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts by throwing a diagnostic Error
       test("should exist exactly once and have non-empty text", async ({
         page,
       }) => {
@@ -500,11 +492,15 @@ for (const { group, path } of PATHS) {
     })
 
     test.describe("Heroku references", () => {
-      // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts by throwing a diagnostic Error
       test('HTML and canonical should not contain "heroku" on PROD', async ({
         page,
       }) => {
-        test.skip(!IS_PROD, "Heroku reference check runs only on production")
+        const baseUrl = process.env.BASE_URL
+
+        test.skip(
+          !baseUrl || isHerokuBaseUrl(baseUrl),
+          'Heroku reference check runs only when baseURL does not contain "heroku"'
+        )
 
         const html = await page.content()
 

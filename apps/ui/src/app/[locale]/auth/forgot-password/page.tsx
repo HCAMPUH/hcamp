@@ -1,17 +1,17 @@
+import type { Locale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 import { use } from "react"
 
 import { removeThisWhenYouNeedMe } from "@/lib/general-helpers"
-import type { ExtendedPageProps } from "@/types/next"
 
 import { ForgotPasswordForm } from "./_components/ForgotPasswordForm"
 
 export default function ForgotPasswordPage({
   params,
-}: ExtendedPageProps<"/[locale]/auth/forgot-password">) {
+}: PageProps<"/[locale]/auth/forgot-password">) {
   removeThisWhenYouNeedMe("ForgotPasswordPage")
 
-  const { locale } = use(params)
+  const { locale } = use(params) as { locale: Locale }
 
   setRequestLocale(locale)
 

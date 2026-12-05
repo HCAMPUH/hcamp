@@ -9,24 +9,20 @@
       "type": "customField",
       "customField": "plugin::ckeditor5.CKEditor",
       "options": {
-        "preset": "titleCkEditor"
+        "preset": "defaultCkEditor"
       }
     },
     "description": {
       "type": "customField",
       "customField": "plugin::ckeditor5.CKEditor",
       "options": {
-        "preset": "descriptionCkEditor"
+        "preset": "defaultCkEditor"
       }
     },
     "listStyle": {
       "type": "enumeration",
       "default": "list",
-      "enum": [
-        "boxGrid",
-        "grid",
-        "list"
-      ]
+      "enum": ["boxGrid", "grid", "list"]
     },
     "features": {
       "type": "component",

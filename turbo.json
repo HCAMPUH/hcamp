@@ -17,7 +17,6 @@
     "CI",
     "MOBILE_VIEWPORTS_TESTING_ENABLED",
     "BASE_URL",
-    "QA_GROUPS",
     "ADMIN_PANEL_CONFIG_API_AUTH_TOKEN",
     "APP_BRAND",
     "APP_URL",
@@ -124,7 +123,7 @@
       "dependsOn": ["^build"],
       "cache": true
     },
-    "playwright-axe-test": {
+    "axe-test": {
       "cache": false,
       "persistent": false
     },
@@ -136,22 +135,9 @@
       "cache": false,
       "persistent": false
     },
-    "playwright-e2e-smoke-tests": {
-      "cache": false,
-      "persistent": false
-    },
-    "playwright-e2e-mock-tests": {
-      "cache": false,
-      "persistent": false
-    },
     "playwright-seo-tests": {
       "cache": false,
       "persistent": false
-    },
-    "k6-load-test": {
-      "cache": false,
-      "persistent": false,
-      "passThroughEnv": ["LOAD_*"]
     },
     "lhci-perfo-check": {
       "cache": false,

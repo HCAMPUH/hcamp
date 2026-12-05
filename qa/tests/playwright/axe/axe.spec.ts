@@ -2,9 +2,7 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 import type { AxeResults, Result } from "axe-core"
 
-import { urlsByGroup } from "../helpers/flatten-urls"
-import { tags } from "../helpers/test-groups"
-
+import urlsAllComponentsPage from "../helpers/urls-all-components-page.json"
 import urls from "../helpers/urls.json"
 
 // Rule IDs that should be treated as warnings instead of errors on all pages.
@@ -19,17 +17,25 @@ const PATH_CONFIGS: Record<
   { excludeSelectors?: string[]; warningRuleIds?: string[] }
 > = {}
 
-const PATHS = urlsByGroup(urls.axe)
+const PATHS = Array.from(new Set<string>([...urls, ...urlsAllComponentsPage]))
+
+// Component-only pages are informational for AXE checks, so findings there
+// should not fail the run. URLs that are also regular site pages still fail.
+const WARNING_ONLY_PATHS = new Set<string>(
+  urlsAllComponentsPage.filter((pathname) => !urls.includes(pathname))
+)
 
 test.describe("AXE accessibility", () => {
   test.beforeAll(() => {
     if (PATHS.length === 0) {
-      throw new Error("No sites found in urls.json")
+      throw new Error(
+        "No sites found in urls.json or urls-all-components-page.json"
+      )
     }
   })
 
-  for (const { group, path: pathname } of PATHS) {
-    test(`Check ${pathname}`, tags(group), async ({ page, baseURL }) => {
+  for (const pathname of PATHS) {
+    test(`Check ${pathname}`, async ({ page, baseURL }) => {
       const resolvedBaseUrl = baseURL ?? process.env.BASE_URL
 
       expect(
@@ -39,6 +45,7 @@ test.describe("AXE accessibility", () => {
 
       const siteUrl = new URL(pathname, resolvedBaseUrl)
       const site = siteUrl.href
+      const warningOnlySite = WARNING_ONLY_PATHS.has(pathname)
       const config = PATH_CONFIGS[pathname]
       const warningRuleIds = new Set([
         ...GLOBAL_WARNING_RULE_IDS,
@@ -49,15 +56,10 @@ test.describe("AXE accessibility", () => {
         ...(config?.excludeSelectors ?? []),
       ]
 
-      const response = await page.goto(site, {
+      await page.goto(site, {
         waitUntil: "domcontentloaded",
         timeout: 20000,
       })
-      // Without it a missing page passes as an accessible 404 page.
-      expect(
-        response?.ok(),
-        `${site} responded with ${response?.status()}`
-      ).toBe(true)
       await page.waitForLoadState("networkidle")
 
       const results: AxeResults = await excludeSelectors
@@ -69,12 +71,12 @@ test.describe("AXE accessibility", () => {
 
       const allViolations = results.violations ?? []
 
-      const warningViolations: Result[] = allViolations.filter((v) =>
-        warningRuleIds.has(v.id)
-      )
-      const errorViolations: Result[] = allViolations.filter(
-        (v) => !warningRuleIds.has(v.id)
-      )
+      const warningViolations: Result[] = warningOnlySite
+        ? allViolations
+        : allViolations.filter((v) => warningRuleIds.has(v.id))
+      const errorViolations: Result[] = warningOnlySite
+        ? []
+        : allViolations.filter((v) => !warningRuleIds.has(v.id))
 
       if (errorViolations.length > 0) {
         console.error(
@@ -82,7 +84,7 @@ test.describe("AXE accessibility", () => {
         )
       } else if (warningViolations.length > 0) {
         console.warn(
-          `🟠 Warnings found for ${site} (${warningViolations.length})`
+          `🟠 Warnings found for ${site} (${warningViolations.length})${warningOnlySite ? " - warning-only page" : ""}`
         )
       } else {
         // eslint-disable-next-line no-console

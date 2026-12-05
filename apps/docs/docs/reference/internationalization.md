@@ -83,30 +83,20 @@ export default async function ProfilePage() {
 }
 ```
 
-### Route Locale
+Use `Locale` from `next-intl` for route params and utility APIs:
 
-| Component | Props type                                                | Locale type                           |
-| --------- | --------------------------------------------------------- | ------------------------------------- |
-| Page      | `ExtendedPageProps<"/[locale]/auth">` from `@/types/next` | `Locale`                              |
-| Layout    | Next.js `LayoutProps<"/[locale]/auth">`                   | `string`, narrowed by `isValidLocale` |
+```tsx
+import type { Locale } from "next-intl"
 
-Validate URL values in both cases:
+export default async function Layout({
+  children,
+  params,
+}: LayoutProps<"/[locale]">) {
+  const { locale } = (await params) as { locale: Locale }
 
-```ts
-import { notFound } from "next/navigation"
-import { setRequestLocale } from "next-intl/server"
-
-import { isValidLocale } from "@/lib/navigation"
-
-// Inside the page or layout:
-const { locale } = await params
-if (!isValidLocale(locale)) {
-  notFound()
+  return <html lang={locale}>{children}</html>
 }
-setRequestLocale(locale)
 ```
-
-See [Page Props](../ui/project-structure.md#page-props) for custom search parameters.
 
 ## Content Locales
 

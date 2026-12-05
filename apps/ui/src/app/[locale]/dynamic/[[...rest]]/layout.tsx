@@ -1,17 +1,12 @@
-import { notFound } from "next/navigation"
+import type { Locale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 import { use } from "react"
-
-import { isValidLocale } from "@/lib/navigation"
 
 export default function Layout({
   children,
   params,
 }: LayoutProps<"/[locale]/dynamic/[[...rest]]">) {
-  const { locale } = use(params)
-  if (!isValidLocale(locale)) {
-    notFound()
-  }
+  const { locale } = use(params) as { locale: Locale }
 
   setRequestLocale(locale)
 

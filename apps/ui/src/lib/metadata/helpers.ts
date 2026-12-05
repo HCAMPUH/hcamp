@@ -1,9 +1,10 @@
+import { normalizePageFullPath } from "@repo/shared-data"
 import type { Data } from "@repo/strapi-types"
 import type { Metadata } from "next"
 import type { Locale } from "next-intl"
 
 import { metaRobots } from "@/lib/metadata/constants"
-import { createPublicFullPath, isValidLocale, routing } from "@/lib/navigation"
+import { routing } from "@/lib/navigation"
 import type { NextMetadataTwitterCard, SocialMetadata } from "@/types/general"
 
 export const preprocessSocialMetadata = (
@@ -14,10 +15,10 @@ export const preprocessSocialMetadata = (
   const ogSeo = seo?.og
 
   const card = ["summary", "summary_large_image", "player", "app"].includes(
-    String(twitterSeo?.card?.trim())
+    String(twitterSeo?.card)
   )
-    ? (twitterSeo?.card?.trim() as NextMetadataTwitterCard)
-    : undefined
+    ? (String(twitterSeo?.card) as NextMetadataTwitterCard)
+    : "summary"
 
   const ogImage = ogSeo?.image ?? seo?.metaImage
   const twitterImages =
@@ -26,19 +27,18 @@ export const preprocessSocialMetadata = (
   return {
     twitter: {
       card,
-      title: twitterSeo?.title?.trim() || seo?.metaTitle?.trim() || undefined,
-      description:
-        twitterSeo?.description?.trim() ||
-        seo?.metaDescription?.trim() ||
-        undefined,
+      title: twitterSeo?.title ?? seo?.metaTitle ?? undefined,
+      description: twitterSeo?.description ?? seo?.metaDescription ?? undefined,
+      siteId: twitterSeo?.siteId ?? undefined,
+      creator: twitterSeo?.creator ?? undefined,
+      creatorId: twitterSeo?.creatorId ?? undefined,
       images: twitterImages?.map((img) => img?.url),
     },
     openGraph: {
-      type: ogSeo?.type ?? undefined,
-      title: ogSeo?.title?.trim() || seo?.metaTitle?.trim() || undefined,
-      description:
-        ogSeo?.description?.trim() || seo?.metaDescription?.trim() || undefined,
-      url: canonicalUrl,
+      siteName: ogSeo?.siteName ?? undefined,
+      title: ogSeo?.title ?? seo?.metaTitle ?? undefined,
+      description: ogSeo?.description ?? seo?.metaDescription ?? undefined,
+      url: ogSeo?.url ?? canonicalUrl ?? undefined,
       images: ogImage
         ? [
             {
@@ -56,10 +56,7 @@ export const preprocessSocialMetadata = (
 export const seoMergeCustomizer = (
   defaultValue: unknown,
   strapiValue: unknown
-) =>
-  typeof strapiValue === "string" && !strapiValue.trim()
-    ? defaultValue
-    : (strapiValue ?? defaultValue)
+) => strapiValue ?? defaultValue
 
 export const getMetaRobots = (
   robotsString?: string | Metadata["robots"] | null,
@@ -75,10 +72,12 @@ export const getMetaRobots = (
 }
 
 export const getMetaAlternates = ({
+  seo,
   fullPath,
   locale,
   localizations,
 }: {
+  seo: Data.Component<"seo-utilities.seo"> | null | undefined
   fullPath: string | null
   locale: Locale
   localizations?: {
@@ -86,36 +85,50 @@ export const getMetaAlternates = ({
     fullPath?: string | null
   }[]
 }) => {
-  if (!fullPath) {
-    return
-  }
+  const canonicalUrl = seo?.canonicalUrl ?? fullPath ?? ""
+  let languages: Record<string, string> | undefined
 
-  const canonical = createPublicFullPath(fullPath, locale)
-  const languages: Record<string, string> = { [locale]: canonical }
+  if (Array.isArray(localizations)) {
+    languages = {}
 
-  // fetchSeo only populates published translations. Each translation can have
-  // a different slug or parent hierarchy, so use its own fullPath.
-  for (const localization of localizations ?? []) {
-    if (
-      typeof localization.locale !== "string" ||
-      !isValidLocale(localization.locale) ||
-      !localization.fullPath ||
-      localization.locale === locale
-    ) {
-      continue
+    // Only available languages should be added as alternates
+    for (const localization of localizations) {
+      if (!localization.locale) {
+        continue
+      }
+
+      languages[localization.locale] = normalizePageFullPath(
+        [localization.fullPath ?? canonicalUrl],
+        localization.locale as Locale
+      )
     }
 
-    languages[localization.locale] = createPublicFullPath(
-      localization.fullPath,
-      localization.locale
-    )
+    // If you are on defaultLocale, it should point to the en version too
+    if (locale === routing.defaultLocale) {
+      languages[routing.defaultLocale] = normalizePageFullPath(
+        [canonicalUrl],
+        routing.defaultLocale
+      )
+    }
+
+    // x-default should be added to point to defaultLocale version if exists
+    if (
+      locale === routing.defaultLocale ||
+      localizations.some((lang) => lang.locale === routing.defaultLocale)
+    ) {
+      languages["x-default"] = normalizePageFullPath(
+        [canonicalUrl],
+        routing.defaultLocale
+      )
+    }
   }
 
-  // x-default should be added to point to defaultLocale version if exists
-  const defaultLanguageUrl = languages[routing.defaultLocale]
-  if (defaultLanguageUrl) {
-    languages["x-default"] = defaultLanguageUrl
-  }
+  const canonical = canonicalUrl
+    ? normalizePageFullPath([canonicalUrl], locale)
+    : undefined
 
-  return { canonical, languages }
+  return {
+    canonical,
+    languages,
+  }
 }

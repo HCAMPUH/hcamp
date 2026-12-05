@@ -11,13 +11,12 @@ ARG WORKSPACE=@repo/ui
 
 # The reason is that Debian (slim image) uses glibc that has faster runtime performance.
 # https://edu.chainguard.dev/chainguard/chainguard-images/about/images-compiled-programs/glibc-vs-musl/#high-level-differences-between-glibc-and-musl
-FROM node:26-slim AS base
+FROM node:24-slim AS base
 
 # Install pnpm globally
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH"
-# Node >= 25 no longer ships corepack. Keep in sync with `packageManager` in the root package.json.
-RUN npm install -g pnpm@12.18.0
+RUN corepack enable && corepack prepare pnpm@11.1.1 --activate
 
 # Set working directory
 WORKDIR /app
@@ -26,8 +25,8 @@ WORKDIR /app
 FROM base AS prepare
 ARG WORKSPACE
 
-# Install turbo globally to prune below. Keep in sync with `turbo` in the root package.json.
-RUN pnpm add -g turbo@2.11.11
+# Install turbo globally to prune below
+RUN pnpm add -g turbo@2.9.18
 
 COPY . .
 
@@ -45,8 +44,8 @@ RUN turbo prune ${WORKSPACE} --docker
 # ---
 FROM base AS builder
 
-# Install turbo globally to use during build below. Keep in sync with `turbo` in the root package.json.
-RUN pnpm add -g turbo@2.11.11
+# Install turbo globally to use during build below
+RUN pnpm add -g turbo@2.9.18
 
 # First install dependencies (as they change less often)
 COPY .gitignore .gitignore
@@ -81,7 +80,7 @@ ENV STRAPI_REST_READONLY_API_KEY=${STRAPI_REST_READONLY_API_KEY}
 RUN turbo run build
 
 # ---
-FROM node:26-alpine AS runner
+FROM node:24-alpine AS runner
 ARG APP
 
 # Don't run production as root for security reasons

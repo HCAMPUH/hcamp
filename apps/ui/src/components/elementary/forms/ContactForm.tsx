@@ -108,7 +108,6 @@ function ContactFormFields({
           required
           label={t("name")}
           placeholder={t("namePlaceholder")}
-          fieldClassName="border-neutral-500"
         />
         <AppField
           name="email"
@@ -117,13 +116,13 @@ function ContactFormFields({
           required
           label={t("email")}
           placeholder={t("emailPlaceholder")}
-          fieldClassName="border-neutral-500"
         />
         <AppTextArea
           name="message"
+          type="text"
           required
           label={t("message")}
-          aria-label={t("message")}
+          aria-label="contact-message"
         />
         <AppCheckbox
           name="newsletter"

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 26
+sidebar_position: 24
 ---
 
 # vercel-react-best-practices

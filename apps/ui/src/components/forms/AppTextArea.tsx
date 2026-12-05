@@ -15,10 +15,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { sanitizeTextInput } from "@/lib/sanitize"
 import { cn } from "@/lib/styles"
 
-type Props = Omit<
-  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-  "className"
-> & {
+type Props = Omit<React.InputHTMLAttributes<HTMLInputElement>, "className"> & {
   readonly name: string
   readonly label?: React.ReactNode
   readonly containerClassName?: string
@@ -48,11 +45,10 @@ export function AppTextArea({
             required={nativeProps.required}
           />
 
-          <div className="relative flex items-stretch overflow-hidden rounded-md">
-            <FormControl>
+          <FormControl>
+            <div className="relative flex items-stretch overflow-hidden rounded-md">
               <Textarea
                 {...field}
-                {...nativeProps}
                 value={field.value ?? ""}
                 onChange={(event) => {
                   field.onChange(
@@ -63,15 +59,15 @@ export function AppTextArea({
                   )
                 }}
                 className={cn(
-                  "w-full border-neutral-500 ease-in-out",
+                  "border-input w-full ease-in-out",
                   {
                     "border-red-600": fieldState.invalid,
                   },
                   fieldClassName
                 )}
               />
-            </FormControl>
-          </div>
+            </div>
+          </FormControl>
 
           <AppFormDescription description={description} />
 

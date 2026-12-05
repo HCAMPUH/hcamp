@@ -1,23 +1,20 @@
+import type { Locale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 import { use } from "react"
 
 import { SetPasswordForm } from "@/app/[locale]/auth/activate/_components/SetPasswordForm"
 import { removeThisWhenYouNeedMe } from "@/lib/general-helpers"
-import type { ExtendedPageProps } from "@/types/next"
 
 export default function ResetPasswordPage({
   params,
   searchParams,
-}: ExtendedPageProps<
-  "/[locale]/auth/reset-password",
-  { code?: string | string[] }
->) {
+}: PageProps<"/[locale]/auth/reset-password">) {
   removeThisWhenYouNeedMe("ResetPasswordPage")
 
-  const { locale } = use(params)
-  const { code } = use(searchParams)
+  const { locale } = use(params) as { locale: Locale }
+  const { code } = use(searchParams) as { code?: string }
 
   setRequestLocale(locale)
 
-  return <SetPasswordForm code={typeof code === "string" ? code : undefined} />
+  return <SetPasswordForm code={code} />
 }

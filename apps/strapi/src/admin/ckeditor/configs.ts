@@ -21,7 +21,7 @@ const styles = [
   `
   .ck {
     --ck-editor-max-width: 1366px;
-    --ck-editor-min-height: 84px;
+    --ck-editor-min-height: 800px;
     --ck-editor-max-height: 1000px;
   }
 
@@ -112,10 +112,6 @@ const styles = [
     border: 0;
     object-fit: contain;
   }
-  .ck.ck-content.ck-editor__editable{
-    padding-bottom: 32px!important;
-    padding-top: 32px!important;
-  }
   `,
 ].join("\n")
 
@@ -174,39 +170,18 @@ const editorConfigDefaults = {
   },
 }
 
-export const titleCkEditorConfig: Preset = {
+export const simpleCkEditorConfig: Preset = {
   ...defaultHtmlPreset,
-  name: "titleCkEditor",
-  description: "Title CkEditor Config",
+  name: "simpleCkEditor",
+  description: "Simple CkEditor Config",
   styles,
   editorConfig: {
     ...editorConfigDefaults,
     // very simple toolbar
     balloonToolbar: balloonToolbar,
     toolbar: [
-      "heading",
-      "style",
+      "showBlocks",
       "|",
-      "fontColor",
-      "|",
-      "alignment",
-      "|",
-      "undo",
-      "redo",
-    ],
-  },
-}
-
-export const descriptionCkEditorConfig: Preset = {
-  ...defaultHtmlPreset,
-  name: "descriptionCkEditor",
-  description: "Description CkEditor Config",
-  styles,
-  editorConfig: {
-    ...editorConfigDefaults,
-    // very simple toolbar
-    balloonToolbar: balloonToolbar,
-    toolbar: [
       "heading",
       "style",
       "|",
@@ -215,9 +190,8 @@ export const descriptionCkEditorConfig: Preset = {
       "|",
       "alignment",
       "insertFlipBook",
-      "bulletedList",
-      "numberedList",
       "link",
+      "SourceEditing",
       "|",
       "undo",
       "redo",

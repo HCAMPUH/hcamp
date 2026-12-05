@@ -1,16 +1,11 @@
-import { notFound } from "next/navigation"
+import type { Locale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
-
-import { isValidLocale } from "@/lib/navigation"
 
 export default async function AuthLayout({
   children,
   params,
 }: LayoutProps<"/[locale]/auth">) {
-  const { locale } = await params
-  if (!isValidLocale(locale)) {
-    notFound()
-  }
+  const { locale } = (await params) as { locale: Locale }
 
   setRequestLocale(locale)
 

@@ -2,6 +2,7 @@ import type { UID } from "@repo/strapi-types"
 import { mergeWith } from "lodash"
 import type { Metadata } from "next"
 import type { Locale } from "next-intl"
+import { getTranslations } from "next-intl/server"
 
 import { getEnvVar } from "@/lib/env-vars"
 import { isProduction } from "@/lib/general-helpers"
@@ -10,7 +11,6 @@ import {
   getDefaultMetadata,
   getDefaultOgMeta,
   getDefaultTwitterMeta,
-  resolvePageTitle,
 } from "@/lib/metadata/defaults"
 import {
   getMetaAlternates,
@@ -18,7 +18,7 @@ import {
   preprocessSocialMetadata,
   seoMergeCustomizer,
 } from "@/lib/metadata/helpers"
-import { fetchSeo, fetchGlobalMetadata } from "@/lib/strapi-api/content/server"
+import { fetchSeo } from "@/lib/strapi-api/content/server"
 import type { SocialMetadata } from "@/types/general"
 
 export async function getMetadataFromStrapi({
@@ -35,6 +35,7 @@ export async function getMetadataFromStrapi({
   // Add more content types here if we want to fetch SEO components for them
   uid?: Extract<UID.ContentType, "api::page.page" | "api::post.post">
 }): Promise<Metadata | null> {
+  const t = await getTranslations({ locale, namespace: "seo" })
   const siteUrl = getEnvVar("APP_PUBLIC_URL")
   if (!siteUrl) {
     logger.warn("APP_PUBLIC_URL is not defined, cannot generate metadata")
@@ -42,41 +43,15 @@ export async function getMetadataFromStrapi({
     return null
   }
 
-  const [configuration, response] = await Promise.all([
-    fetchGlobalMetadata(),
-    fullPath
-      ? fetchSeo(
-          uid,
-          uid === "api::post.post" ? (slug ?? null) : fullPath,
-          locale
-        )
-      : undefined,
-  ])
-  const applicationName = configuration?.applicationName?.trim()
-  // Title priority: social override → SEO title → page title → applicationName.
-  const pageTitle = resolvePageTitle(response?.data?.title, applicationName)
-  const defaultMeta: Metadata = getDefaultMetadata(
-    siteUrl,
-    applicationName,
-    pageTitle
-  )
-  defaultMeta.robots = getMetaRobots(defaultMeta.robots, !isProduction())
-  defaultMeta.alternates = getMetaAlternates({
-    fullPath: fullPath ?? null,
-    locale,
-  })
+  const defaultMeta: Metadata = getDefaultMetadata(siteUrl, t)
   const defaultOgMeta: Metadata["openGraph"] = getDefaultOgMeta(
     locale,
     fullPath,
-    configuration?.openGraphConfiguration,
-    pageTitle
+    t
   )
-  const defaultTwitterMeta: Metadata["twitter"] = getDefaultTwitterMeta(
-    configuration?.twitterConfiguration,
-    pageTitle
-  )
+  const defaultTwitterMeta: Metadata["twitter"] = getDefaultTwitterMeta(t)
 
-  // Routes without a CMS page use only the site configuration and technical defaults.
+  // skip strapi fetching and return SEO from translations
   if (!fullPath) {
     return {
       ...defaultMeta,
@@ -86,7 +61,7 @@ export async function getMetadataFromStrapi({
   }
 
   try {
-    return mapStrapiMetadata(
+    return await fetchAndMapStrapiMetadata(
       locale,
       fullPath,
       defaultMeta,
@@ -94,8 +69,7 @@ export async function getMetadataFromStrapi({
       defaultTwitterMeta,
       customMetadata,
       slug,
-      uid,
-      response
+      uid
     )
   } catch (e: unknown) {
     logger.warn("SEO metadata could not be fetched", {
@@ -112,7 +86,7 @@ export async function getMetadataFromStrapi({
   }
 }
 
-function mapStrapiMetadata(
+async function fetchAndMapStrapiMetadata(
   locale: Locale,
   fullPath: string | null,
   defaultMeta: Metadata,
@@ -123,24 +97,28 @@ function mapStrapiMetadata(
   uid: Extract<
     UID.ContentType,
     "api::page.page" | "api::post.post"
-  > = "api::page.page",
-  response?: Awaited<ReturnType<typeof fetchSeo>>
+  > = "api::page.page"
 ) {
   const forbidIndexing = !isProduction()
+  const res = await fetchSeo(
+    uid,
+    uid === "api::post.post" ? (slug ?? null) : (fullPath ?? null),
+    locale
+  )
 
-  const { seo, localizations } = response?.data || {}
+  const { seo, localizations } = res?.data || {}
 
   const strapiMeta: Metadata = {
-    title: seo?.metaTitle?.trim() || undefined,
-    description: seo?.metaDescription?.trim() || undefined,
+    title: seo?.metaTitle,
+    description: seo?.metaDescription,
+    keywords: seo?.keywords,
     robots: seo?.metaRobots,
+    applicationName: seo?.applicationName,
   }
 
-  const robots = getMetaRobots(
-    seo?.metaRobots?.trim() || defaultMeta.robots,
-    forbidIndexing
-  )
+  const robots = getMetaRobots(seo?.metaRobots, forbidIndexing)
   const alternates = getMetaAlternates({
+    seo,
     fullPath,
     locale,
     localizations: Array.isArray(localizations)

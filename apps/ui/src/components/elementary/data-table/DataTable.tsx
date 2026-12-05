@@ -2,10 +2,13 @@
 
 import {
   flexRender,
-  useTable,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
   type ColumnDef,
   type HeaderGroup,
-  type RowData,
   type SortingState,
 } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
@@ -24,12 +27,9 @@ import {
 import { removeThisWhenYouNeedMe } from "@/lib/general-helpers"
 
 import { DataTablePagination } from "./DataTablePagination"
-import { dataTableFeatures, type DataTableFeatures } from "./features"
 
-interface Props<TData extends RowData> {
-  // Columns hold mixed value types; `any` is TanStack's documented pattern here.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  readonly columns: ColumnDef<DataTableFeatures, TData, any>[]
+interface Props<TData, TValue> {
+  readonly columns: ColumnDef<TData, TValue>[]
   readonly data: TData[]
   readonly isLoading?: boolean
   readonly pagination?: "simple" | "extended" | false
@@ -37,14 +37,14 @@ interface Props<TData extends RowData> {
   readonly searchAdornment?: ReactNode
 }
 
-export function DataTable<TData extends RowData>({
+export function DataTable<TData, TValue>({
   columns,
   data,
   isLoading,
   allowSearching,
   pagination,
   searchAdornment,
-}: Props<TData>) {
+}: Props<TData, TValue>) {
   removeThisWhenYouNeedMe("DataTable")
 
   const t = useTranslations()
@@ -52,10 +52,14 @@ export function DataTable<TData extends RowData>({
   const [sorting, setSorting] = useState<SortingState>([])
   const [globalFilter, setGlobalFilter] = useState("")
 
-  const table = useTable({
-    features: dataTableFeatures,
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns non-memoizable functions by design
+  const table = useReactTable({
     data,
     columns,
+    getCoreRowModel: getCoreRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
     onSortingChange: setSorting,
     onGlobalFilterChange: setGlobalFilter,
     state: {
@@ -145,10 +149,10 @@ export function DataTable<TData extends RowData>({
   )
 }
 
-function DataTableSkeleton<TData extends RowData>({
+function DataTableSkeleton<TData>({
   headerGroup,
 }: {
-  headerGroup: HeaderGroup<DataTableFeatures, TData>
+  headerGroup: HeaderGroup<TData>
 }) {
   return (
     <>
@@ -159,10 +163,10 @@ function DataTableSkeleton<TData extends RowData>({
   )
 }
 
-function SkeletonLine<TData extends RowData>({
+function SkeletonLine<TData>({
   headerGroup,
 }: {
-  headerGroup: HeaderGroup<DataTableFeatures, TData>
+  headerGroup: HeaderGroup<TData>
 }) {
   return (
     <TableBody>

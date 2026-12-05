@@ -164,6 +164,8 @@ overrides:
   #                affected and stay as they are.
   "glob@>=9.0.0 <14.0.2": 14.0.6
   "minimatch@>=7.0.0 <11.0.1": 11.0.8
+  # import-x 4.16.2 imports makeRe, which minimatch 11 no longer exports.
+  "eslint-plugin-import-x>minimatch": 10.1.2
   #   uuid       - sockjs (webpack-dev-server, docs dev server) depends on ^8,
   #                open to GHSA-w5hq-g745-h8pq (medium). Fixed in 11.1.1, the
   #                last line that still ships CommonJS.
@@ -216,7 +218,7 @@ permissions:
   "@tanstack/react-table":
     skills: [table-state]
   dotenv:
-    skills:
+    skills: false
 skills:
   dirs:
     - .agent/skills

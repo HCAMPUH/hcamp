@@ -11,38 +11,8 @@ vi.mock("@/lib/strapi-helpers", () => ({
 import {
   removeEmptyImagesFromContent,
   transformFlipbookElements,
-  transformLayoutTables,
   transformOembedElements,
 } from "@/components/elementary/ck-editor/utils"
-
-describe("transformLayoutTables", () => {
-  it("converts layout tables to responsive grids and preserves column widths", () => {
-    const result = transformLayoutTables(
-      '<figure class="table layout-table"><table><colgroup><col style="width: 30%"><col style="width: 70%"></colgroup><tbody><tr><td>Left</td><td>Right</td></tr></tbody></table></figure>'
-    )
-
-    expect(result).toContain('<div class="ck-layout-grid">')
-    expect(result).toContain(
-      '<div class="col-12 col-md" style="--ck-layout-column-width:30%">Left</div>'
-    )
-    expect(result).toContain(
-      '<div class="col-12 col-md" style="--ck-layout-column-width:70%">Right</div>'
-    )
-    expect(result).not.toContain("<table")
-  })
-
-  it("keeps video placeholders inside layout grid cells", () => {
-    const result = transformLayoutTables(
-      transformOembedElements(
-        '<figure class="table layout-table"><table><tbody><tr><td><figure class="media"><oembed url="https://www.youtube.com/watch?v=abc123"></oembed></figure></td></tr></tbody></table></figure>'
-      )
-    )
-
-    expect(result).toContain('<div class="ck-layout-grid">')
-    expect(result).toContain('<figure class="media">')
-    expect(result).toContain('class="ck-video-placeholder"')
-  })
-})
 
 describe("transformFlipbookElements", () => {
   it("renders existing PDF flipbook objects as viewer mount points", () => {

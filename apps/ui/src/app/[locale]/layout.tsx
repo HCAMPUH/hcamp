@@ -18,9 +18,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { debugStaticParams } from "@/lib/build"
 import { getEnvVar } from "@/lib/env-vars"
 import { fontInter, fontSourceSerif } from "@/lib/fonts"
-import { getRootTitleMetadata } from "@/lib/metadata/defaults"
 import { isValidLocale, routing } from "@/lib/navigation"
-import { fetchGlobalMetadata } from "@/lib/strapi-api/content/server"
 import { cn } from "@/lib/styles"
 
 export function generateStaticParams() {
@@ -30,20 +28,17 @@ export function generateStaticParams() {
   return locales
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  // Cached and tag-invalidated; returns null until SEO Configuration is saved.
-  const globalMetadata = await fetchGlobalMetadata()
-
-  return {
-    ...getRootTitleMetadata(globalMetadata?.applicationName),
-    icons: {
-      icon: [
-        { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
-        { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-      ],
-      apple: [{ url: "/apple-touch-icon.png", sizes: "256x256" }],
-    },
-  }
+export const metadata: Metadata = {
+  title: {
+    template: "%s / Hawaii Concussion Awareness and Management Program",
+    default: "",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32" },
+      // { URL: "/favicon.svg", type: "image/svg+xml" },
+    ],
+  },
 }
 
 export default async function RootLayout({
@@ -81,12 +76,7 @@ export default async function RootLayout({
   ]
 
   return (
-    <html
-      lang={locale}
-      className={fontInter.variable}
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-    >
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <Script
           src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"
@@ -94,9 +84,6 @@ export default async function RootLayout({
         />
         <Script id="csr-config" strategy="beforeInteractive">
           {`
-         // Keep Zod from probing or using Function() under the strict CSP.
-         globalThis.__zod_globalConfig = globalThis.__zod_globalConfig || {};
-         globalThis.__zod_globalConfig.jitless = true;
          window.CSR_CONFIG = window.CSR_CONFIG || {};
          window.CSR_CONFIG = ${JSON.stringify({
            ...CSR_ENVs.reduce(
@@ -114,6 +101,7 @@ export default async function RootLayout({
       <body
         className={cn(
           "min-h-screen font-sans antialiased",
+          fontInter.variable,
           fontSourceSerif.variable
         )}
       >

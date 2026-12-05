@@ -25,10 +25,7 @@ export const metaRobots: Record<
     index: false,
     follow: false,
   },
-  none: {
-    index: false,
-    follow: false,
-  },
+  none: {},
   noarchive: {
     noarchive: true,
   },

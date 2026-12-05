@@ -10,9 +10,9 @@ type Props = {
 export function AppFormDescription({ description }: Props) {
   removeThisWhenYouNeedMe("AppFormDescription")
 
-  return (
-    <FormDescription className={description == null ? "hidden" : undefined}>
-      {description}
-    </FormDescription>
-  )
+  if (description == null) {
+    return null
+  }
+
+  return <FormDescription>{description}</FormDescription>
 }

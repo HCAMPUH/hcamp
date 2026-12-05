@@ -1,10 +1,6 @@
 import type { NextRequest, NextResponse } from "next/server"
 
-import {
-  LOCAL_STRAPI_ORIGINS,
-  LOCAL_UI_HOSTNAMES,
-  STRAPI_PREVIEW_FRAME_COOKIE,
-} from "@/lib/constants"
+import { STRAPI_PREVIEW_FRAME_COOKIE } from "@/lib/constants"
 import { getEnvVar } from "@/lib/env-vars"
 
 /**
@@ -104,7 +100,9 @@ function buildCsp({
     // imgproxy, blob storage and Strapi media are all served over HTTPS.
     [
       "img-src 'self' data: blob: https:",
-      ...(allowLocalStrapiMedia ? LOCAL_STRAPI_ORIGINS : []),
+      ...(allowLocalStrapiMedia
+        ? ["http://127.0.0.1:1337", "http://localhost:1337"]
+        : []),
     ].join(" "),
     "font-src 'self' data: https://fonts.cdnfonts.com",
     [
@@ -133,7 +131,6 @@ function buildCsp({
     // document remains responsible for its own scripts and media policy.
     [
       "frame-src 'self'",
-      "https://www.google.com/maps/",
       "https://www.google.com/recaptcha/",
       "https://recaptcha.google.com/recaptcha/",
       "https://player.vimeo.com",
@@ -144,7 +141,9 @@ function buildCsp({
     "worker-src 'self' blob:",
     [
       "media-src 'self' data: blob: https:",
-      ...(allowLocalStrapiMedia ? LOCAL_STRAPI_ORIGINS : []),
+      ...(allowLocalStrapiMedia
+        ? ["http://127.0.0.1:1337", "http://localhost:1337"]
+        : []),
     ].join(" "),
     "object-src 'none'",
     frameAncestors
@@ -171,7 +170,9 @@ export function withSecurityHeaders(
   // traffic gets frame-ancestors 'none' and never sees STRAPI_URL.
   const isPreview = req.cookies.has(STRAPI_PREVIEW_FRAME_COOKIE)
   const frameAncestors = isPreview ? frameAncestorsFromEnv() : null
-  const isLocalhostUi = LOCAL_UI_HOSTNAMES.includes(req.nextUrl.hostname)
+  const isLocalhostUi = ["localhost", "127.0.0.1", "::1"].includes(
+    req.nextUrl.hostname
+  )
 
   res.headers.set(
     "Content-Security-Policy",

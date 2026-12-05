@@ -1,4 +1,6 @@
-@import "@repo/design-system/source-styles.css";
+@import "tailwindcss";
+@import "@repo/design-system/theme.css";
+@import "@repo/design-system/custom-styles.css";
 
 @plugin "tailwindcss-animate";
 
@@ -64,9 +66,10 @@
 /* this enabled the dark mode variant */
 @custom-variant dark (&:where(.dark, .dark *));
 
-.overflow-clip {
-  overflow: hidden;
-  overflow: clip;
+@supports not (overflow: clip) {
+  .overflow-clip {
+    overflow: hidden !important;
+  }
 }
 
 @supports not (

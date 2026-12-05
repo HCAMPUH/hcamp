@@ -1,10 +1,7 @@
 import type { UID } from "@strapi/strapi"
 
-import type {
-  PreviewContentTypeUID,
-  StrapiPreviewConfig,
-} from "../types/internals"
 import { microsoftSSOProvider } from "./auth-providers"
+import type { StrapiPreviewConfig } from "../types/internals"
 
 export default ({ env }) => {
   const strapiPreviewConfig: StrapiPreviewConfig = {
@@ -19,12 +16,6 @@ export default ({ env }) => {
       secret: env("ADMIN_JWT_SECRET"),
       providers: [microsoftSSOProvider(env)].filter(Boolean),
     },
-    rateLimit: {
-      enabled: true,
-      interval: { min: 15 },
-      max: 5,
-      keyGenerator: (ctx) => ctx.request.ip,
-    },
     apiToken: {
       salt: env("API_TOKEN_SALT"),
     },
@@ -38,23 +29,20 @@ export default ({ env }) => {
       config: {
         allowedOrigins: env("CLIENT_URL"),
         handler: async (
-          uid: UID.CollectionType | PreviewContentTypeUID,
+          uid: UID.CollectionType,
           { documentId, locale, status }
         ) => {
           // Fetch the complete document from Strapi
           if (
-            (uid !== "api::page.page" && uid !== "api::post.post") ||
             !strapiPreviewConfig.enabledContentTypeUids.includes(uid) ||
             typeof strapiPreviewConfig.previewSecret !== "string" ||
             typeof strapiPreviewConfig.clientUrl !== "string"
           ) {
             return null
           }
-          // Pass `status` through: the Document Service defaults to "published",
-          // so a draft-only (never published) page would otherwise find no row.
           const document = await strapi
             .documents(uid)
-            .findOne({ documentId, locale, status })
+            .findOne({ documentId, locale })
           const pathname =
             uid === "api::post.post"
               ? `/posts/${(document as { slug?: string })?.slug ?? ""}`

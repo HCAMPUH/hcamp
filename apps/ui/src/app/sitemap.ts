@@ -4,7 +4,7 @@ import type { Locale } from "next-intl"
 
 import { getEnvVar } from "@/lib/env-vars"
 import { isDevelopment, isProduction } from "@/lib/general-helpers"
-import { createPublicFullPath, isValidLocale, routing } from "@/lib/navigation"
+import { createPublicFullPath, routing } from "@/lib/navigation"
 import { fetchAllPages } from "@/lib/strapi-api/content/server"
 
 // This should be static or dynamic based on build/runtime needs
@@ -65,12 +65,7 @@ async function generateLocalizedSitemap(
             {
               seo: {
                 metaRobots: {
-                  $notIn: [
-                    "noindex",
-                    "noindex,nofollow",
-                    "noindex,follow",
-                    "none",
-                  ],
+                  $notIn: ["noindex", "noindex,nofollow", "noindex,follow"],
                 },
               },
             },
@@ -95,10 +90,9 @@ async function generateLocalizedSitemap(
    */
   return Object.entries(pageEntities).reduce((acc, [uid, pages]) => {
     for (const page of pages) {
-      // Skip locales the UI doesn't route, so the sitemap never lists a 404.
-      if (page.fullPath && page.locale && isValidLocale(page.locale)) {
+      if (page.fullPath) {
         acc.push({
-          url: createPublicFullPath(page.fullPath, page.locale),
+          url: createPublicFullPath(page.fullPath, String(page.locale)),
           lastModified: page.updatedAt ?? page.createdAt ?? undefined,
           changeFrequency:
             entityChangeFrequency[uid as PageEntityUID] ?? "monthly",

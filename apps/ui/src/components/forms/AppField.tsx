@@ -51,8 +51,8 @@ export function AppField({
             required={nativeProps.required}
           />
 
-          <div className="relative flex items-stretch overflow-hidden rounded-md">
-            <FormControl>
+          <FormControl>
+            <div className="relative flex items-stretch overflow-hidden rounded-md">
               <Input
                 {...field}
                 {...nativeProps}
@@ -83,22 +83,22 @@ export function AppField({
                   fieldClassName
                 )}
               />
-            </FormControl>
-            {endAdornment && (
-              <div
-                className={cn(
-                  "flex items-center rounded-r-md border bg-gray-100 px-2",
-                  {
-                    "border-y-red-600 border-r-red-600 text-red-600":
-                      fieldState.invalid,
-                    "border-gray-100": !fieldState.invalid,
-                  }
-                )}
-              >
-                {endAdornment}
-              </div>
-            )}
-          </div>
+              {endAdornment && (
+                <div
+                  className={cn(
+                    "flex items-center rounded-r-md border bg-gray-100 px-2",
+                    {
+                      "border-y-red-600 border-r-red-600 text-red-600":
+                        fieldState.invalid,
+                      "border-gray-100": !fieldState.invalid,
+                    }
+                  )}
+                >
+                  {endAdornment}
+                </div>
+              )}
+            </div>
+          </FormControl>
 
           <AppFormDescription description={description} />
 
