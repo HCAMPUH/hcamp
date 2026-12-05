@@ -4,7 +4,6 @@ import type { StrapiApp } from "@strapi/strapi/admin"
 
 import "@repo/design-system/styles.css"
 
-// eslint-disable-next-line import-x/order
 import {
   defaultCkEditorConfig,
   descriptionCkEditorConfig,
