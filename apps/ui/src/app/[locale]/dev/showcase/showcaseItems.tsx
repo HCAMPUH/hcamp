@@ -27,7 +27,6 @@ import MockedStrapiHcampHero from "@/app/[locale]/dev/showcase/components/strapi
 import MockedStrapiHeadingWithCTAButton from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiHeadingWithCTAButton"
 import MockedStrapiHero from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiHero"
 import MockedStrapiImageWithCTAButton from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiImageWithCTAButton"
-import MockedStrapiLawRequirements from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiLawRequirements"
 import MockedStrapiLeadership from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiLeadership"
 import MockedStrapiNewsletterForm from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiNewsletterForm"
 import MockedStrapiPledge from "@/app/[locale]/dev/showcase/components/strapiComponents/MockedStrapiPledge"
@@ -157,14 +156,6 @@ export const showcaseItems = [
     component: MockedStrapiHcampHero,
     description:
       "HCAMP educational hero with highlighted heading, statistics, CTAs, and video panel",
-  },
-  {
-    id: "law-requirements",
-    label: "Law",
-    kind: "component",
-    component: MockedStrapiLawRequirements,
-    description:
-      "Hawaii concussion law summary with mandate cards and statute links",
   },
   {
     id: "hero",

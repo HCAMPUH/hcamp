@@ -216,7 +216,7 @@ permissions:
   "@tanstack/react-table":
     skills: [table-state]
   dotenv:
-    skills: true
+    skills:
 skills:
   dirs:
     - .agent/skills
