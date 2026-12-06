@@ -48,7 +48,7 @@ export async function StrapiAnimatedPledge({
           {component.title}
         </span>
         {component.description ? (
-          <span className="hidden text-xs text-slate-100 sm:inline">
+          <span className="hidden text-sm text-slate-100 sm:inline">
             {component.description}
           </span>
         ) : null}
