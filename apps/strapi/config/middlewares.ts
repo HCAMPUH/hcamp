@@ -81,6 +81,14 @@ export default [
   "strapi::poweredBy",
   "strapi::logger",
   "strapi::query",
+  {
+    name: "strapi::body",
+    config: {
+      formidable: {
+        maxFileSize: 262144000,
+      },
+    },
+  },
   // Order is important
   // https://github.com/notum-cz/strapi-plugin-smart-populate#add-the-rest-middleware
   "plugin::smart-populate.sanitize-smart-populate",
