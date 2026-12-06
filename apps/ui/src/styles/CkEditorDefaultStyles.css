@@ -155,6 +155,16 @@
   width: 100vw;
 }
 
+/* Native fullscreen bypasses the widget's page-level contrast overlay. */
+.ck-pdf-flipbook-fullscreen:fullscreen {
+  filter: var(--hcamp-pdf-accessibility-filter, none);
+  -webkit-filter: var(--hcamp-pdf-accessibility-filter, none);
+}
+
+html[data-a11y-custom-colors="1"] .ck-pdf-flipbook-fullscreen:fullscreen {
+  background-color: var(--a11y-bg, transparent) !important;
+}
+
 .ck-content figure.flipbook .ck-pdf-flipbook-thumbnail {
   align-items: center;
   aspect-ratio: 16 / 9;

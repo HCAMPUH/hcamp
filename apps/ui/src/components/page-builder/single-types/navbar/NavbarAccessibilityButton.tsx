@@ -24,9 +24,9 @@ export function NavbarAccessibilityButton() {
       size="icon"
       aria-label="Accessibility settings"
       title="Accessibility settings"
-      className="text-primary rounded-full"
+      className="text-primary size-10 rounded-full"
     >
-      <Accessibility />
+      <Accessibility className="size-6" />
     </Button>
   )
 }

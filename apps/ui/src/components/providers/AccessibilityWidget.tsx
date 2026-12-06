@@ -8,10 +8,34 @@ const WIDGET_CONTAINER_ID = "a11y-widget-container"
 const HIDE_BUTTON_STYLE_ID = "hcamp-hide-a11y-widget-button"
 const WIDGET_STATE_KEY = "a11yWidgetState"
 const APP_SETTINGS_KEY = "hcamp-accessibility-enabled-features"
+const FLIPBOOK_ACCESSIBILITY_FILTER = "--hcamp-pdf-accessibility-filter"
 let isWidgetActive = false
 let hasActiveSettings = false
 let widgetShadowObserver: MutationObserver | null = null
 const fixedStyleElements = new WeakSet<HTMLStyleElement>()
+
+function updateFlipbookAccessibilityFilter(root: HTMLElement) {
+  const styles = window.getComputedStyle(root)
+  const filters = [
+    styles.getPropertyValue("--c8-contrast-scale").trim(),
+    styles.getPropertyValue("--c8-ai-contrast-filter").trim(),
+  ].filter((filter) => filter && filter !== "none")
+  const saturation = styles.getPropertyValue("--c8-saturation-scale").trim()
+
+  if (saturation && saturation !== "1" && saturation !== "none") {
+    const saturationScale = Number(saturation)
+    if (Number.isFinite(saturationScale) && saturationScale >= 0) {
+      filters.push(`saturate(${saturationScale})`)
+    }
+  }
+
+  const filter = filters.join(" ") || "none"
+  if (
+    root.style.getPropertyValue(FLIPBOOK_ACCESSIBILITY_FILTER).trim() !== filter
+  ) {
+    root.style.setProperty(FLIPBOOK_ACCESSIBILITY_FILTER, filter)
+  }
+}
 
 function readWidgetState(value: string | null): Record<string, unknown> {
   if (!value) {
@@ -182,6 +206,15 @@ export default function AccessibilityWidget({
     isWidgetActive = true
     const enabledFeatures = loadEnabledFeatures(widgetId)
     hasActiveSettings = enabledFeatures.size > 0
+    const root = document.documentElement
+    const visualFilterObserver = new MutationObserver(() => {
+      updateFlipbookAccessibilityFilter(root)
+    })
+    visualFilterObserver.observe(root, {
+      attributes: true,
+      attributeFilter: ["style"],
+    })
+    updateFlipbookAccessibilityFilter(root)
 
     const script = document.createElement("script")
     script.src = WIDGET_SCRIPT_URL
@@ -280,6 +313,8 @@ export default function AccessibilityWidget({
         window.removeEventListener(eventName, listener)
       }
       observer.disconnect()
+      visualFilterObserver.disconnect()
+      root.style.removeProperty(FLIPBOOK_ACCESSIBILITY_FILTER)
       widgetShadowObserver?.disconnect()
       widgetShadowObserver = null
       script.remove()
