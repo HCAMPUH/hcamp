@@ -2,16 +2,16 @@ module.exports = {
   apps: [
     {
       name: "hcamp-backend",
-      cwd: "/var/www/apps/strapi",
+      cwd: "/var/www/",
       script: "pnpm",
-      args: "run start",
+      args: "start:strapi",
     },
     {
       name: "hcamp-frontend",
-      cwd: "/var/www/apps/ui",
+      cwd: "/var/www/",
       // script: ".next/standalone/apps/ui/server.js",
       script: "pnpm",
-      args: "run start",
+      args: "start:ui",
       env: {
         NODE_ENV: "production",
         PORT: 80,
