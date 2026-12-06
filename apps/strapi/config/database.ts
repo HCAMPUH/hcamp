@@ -4,6 +4,20 @@ export default ({ env }) => {
   const client = env("DATABASE_CLIENT", "postgres")
 
   const connections = {
+    mysql: {
+      connection: {
+        host: env("DATABASE_HOST", "127.0.0.1"),
+        port: env.int("DATABASE_PORT", 3306),
+        database: env("DATABASE_NAME", "strapi_db"),
+        user: env("DATABASE_USERNAME", "strapi_user"),
+        password: env("DATABASE_PASSWORD", "strapi_password"),
+        options: {},
+      },
+      pool: {
+        min: env.int("DATABASE_POOL_MIN", 2),
+        max: env.int("DATABASE_POOL_MAX", 10),
+      },
+    },
     postgres: {
       connection: {
         connectionString: env("DATABASE_URL"),
