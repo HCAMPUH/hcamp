@@ -8,6 +8,10 @@ declare global {
   interface Window {
     AccessibilityWidgetAPI?: {
       openWidget: () => void
+      on?: (
+        eventName: string,
+        listener: (event: unknown) => void
+      ) => (() => void) | void
     }
   }
 }
