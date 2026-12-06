@@ -139,6 +139,11 @@
   @apply typo-p-medium;
 }
 
+.ck-editor-ui li,
+.ck-editor__main .ck-content li {
+  @apply font-sans text-sm font-normal;
+}
+
 .ck-editor-ui .typo-p-large,
 .ck-editor__main .ck-content .typo-p-large,
 .ck .ck-style-grid__button__preview .typo-p-large,
