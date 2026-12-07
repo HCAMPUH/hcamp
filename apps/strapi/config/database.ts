@@ -22,6 +22,7 @@ export default ({ env }) => {
             true
           ),
         },
+        allowPublicKeyRetrieval: true,
       },
       pool: {
         min: env.int("DATABASE_POOL_MIN", 2),
