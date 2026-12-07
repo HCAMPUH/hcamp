@@ -81,6 +81,17 @@ export default [
   "strapi::poweredBy",
   "strapi::logger",
   "strapi::query",
+  {
+    name: "strapi::body",
+    config: {
+      formLimit: "256mb",
+      jsonLimit: "256mb",
+      textLimit: "256mb",
+      formidable: {
+        maxFileSize: 250 * 1024 * 1024, // 262144000 bytes (250 MiB / ~262 MB)
+      },
+    },
+  },
   // Order is important
   // https://github.com/notum-cz/strapi-plugin-smart-populate#add-the-rest-middleware
   "plugin::smart-populate.sanitize-smart-populate",
