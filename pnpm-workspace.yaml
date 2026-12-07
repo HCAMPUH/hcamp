@@ -212,11 +212,6 @@ peerDependencyRules:
     typescript: ">=5.4.0 <6"
     zod: ">=3.25.67 <5"
 patchedDependencies:
-permissions:
-  "@tanstack/react-table":
-    skills: [table-state]
-  dotenv:
-    skills:
 skills:
   dirs:
     - .agent/skills

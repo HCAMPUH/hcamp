@@ -82,6 +82,10 @@ Reusable agent instructions live in [`.claude/skills/`](./.claude/skills/) — t
 
 See [`.claude/skills/README.md`](./.claude/skills/README.md) for the authoring guide and full catalog, and the [AI → Skills docs](apps/docs/docs/reference/AI/skills/overview.md) (with [workflow diagrams](apps/docs/docs/reference/AI/skills/overview.md#workflows)) for what each skill does and how they chain. Worktree-based isolation is wired through the `start-work` skill.
 
+## Frontend accessibility
+
+All frontend UI changes, including page-builder components and shared design-system styles, must meet WCAG 2.1 Level A and AA and must not introduce known violations. Check semantic structure and heading order, keyboard operation and visible focus, accessible names and labels, image alternatives, form errors, and contrast against actual backgrounds (4.5:1 for normal text, 3:1 for large text, and 3:1 for non-text UI components and graphics where required). Verify responsive reflow at 320 CSS pixels and in each supported color theme. Run the existing axe/Playwright accessibility checks for affected routes and perform manual keyboard and content checks; automated scans alone do not prove conformance. Report CMS-controlled or third-party limitations rather than claiming blanket compliance.
+
 ## Protected files
 
 Agents must not modify `apps/strapi/src/components/utilities/ck-editor-content.json` unless the user explicitly requests changes to that file.

@@ -13,11 +13,21 @@ const GLOBAL_WARNING_RULE_IDS = new Set<string>()
 // Selectors to exclude from axe analysis on all pages.
 const GLOBAL_EXCLUDE_SELECTORS: string[] = []
 
+const WCAG_21_AA_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
+const WCAG_VIEWPORTS = [
+  { name: "desktop", width: 1280, height: 800 },
+  { name: "mobile", width: 320, height: 800 },
+] as const
+const COLOR_THEMES = ["light", "dark"] as const
+
 // Per-path configuration for excluding selectors or treating rule IDs as warnings.
 const PATH_CONFIGS: Record<
   string,
   { excludeSelectors?: string[]; warningRuleIds?: string[] }
-> = {}
+> = {
+  // Google reCAPTCHA injects an element outside the page's landmarks.
+  "/": { warningRuleIds: ["region"] },
+}
 
 const PATHS = urlsByGroup(urls.axe)
 
@@ -121,6 +131,74 @@ test.describe("AXE accessibility", () => {
             : []),
         ].join("\n")
       ).toBe(0)
+    })
+
+    test.describe(`WCAG 2.1 A/AA ${pathname}`, tags(group), () => {
+      for (const viewport of WCAG_VIEWPORTS) {
+        for (const theme of COLOR_THEMES) {
+          test(`Check ${theme} theme at ${viewport.name}`, async ({
+            page,
+            baseURL,
+          }) => {
+            const resolvedBaseUrl = baseURL ?? process.env.BASE_URL
+
+            expect(
+              resolvedBaseUrl,
+              "Missing BASE_URL environment variable"
+            ).toBeTruthy()
+
+            await page.setViewportSize({
+              width: viewport.width,
+              height: viewport.height,
+            })
+            await page.emulateMedia({ colorScheme: "light" })
+            await page.addInitScript((selectedTheme) => {
+              localStorage.setItem("theme", selectedTheme)
+            }, theme)
+
+            const siteUrl = new URL(pathname, resolvedBaseUrl)
+            const site = siteUrl.href
+            const response = await page.goto(site, {
+              waitUntil: "domcontentloaded",
+              timeout: 20000,
+            })
+            expect(
+              response?.ok(),
+              `${site} responded with ${response?.status()}`
+            ).toBe(true)
+            await page.waitForLoadState("networkidle")
+
+            const html = page.locator("html")
+            const shouldBeDark = theme === "dark"
+            await expect
+              .poll(() =>
+                html.evaluate((element) => element.classList.contains("dark"))
+              )
+              .toBe(shouldBeDark)
+
+            const documentWidth = await page.evaluate(
+              () => document.documentElement.scrollWidth
+            )
+            expect(
+              documentWidth,
+              `${site} overflows the ${viewport.width}px viewport`
+            ).toBeLessThanOrEqual(viewport.width)
+
+            const results = await new AxeBuilder({ page })
+              .withTags(WCAG_21_AA_TAGS)
+              .analyze()
+            const violations = results.violations.map((violation) => ({
+              id: violation.id,
+              targets: violation.nodes.map((node) => node.target.join(", ")),
+            }))
+
+            expect(
+              violations,
+              `WCAG 2.1 A/AA violations on ${site} (${theme}, ${viewport.name})`
+            ).toEqual([])
+          })
+        }
+      }
     })
   }
 })
