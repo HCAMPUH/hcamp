@@ -81,6 +81,9 @@ export default [
   "strapi::poweredBy",
   "strapi::logger",
   "strapi::query",
+  // Order is important
+  // https://github.com/notum-cz/strapi-plugin-smart-populate#add-the-rest-middleware
+  "plugin::smart-populate.sanitize-smart-populate",
   {
     name: "strapi::body",
     config: {
@@ -92,10 +95,6 @@ export default [
       },
     },
   },
-  // Order is important
-  // https://github.com/notum-cz/strapi-plugin-smart-populate#add-the-rest-middleware
-  "plugin::smart-populate.sanitize-smart-populate",
-  "strapi::body",
   "strapi::session",
   "strapi::favicon",
   "strapi::public",
