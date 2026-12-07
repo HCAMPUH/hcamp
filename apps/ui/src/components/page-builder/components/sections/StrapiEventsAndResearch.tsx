@@ -19,7 +19,7 @@ type ResearchItem = NonNullable<
   Data.Component<"sections.events-and-research">["researchItems"]
 >[number]
 
-const BRAND_COLORS = ["#024731", "#009a44", "#aa0000", "#ae5e00"] as const
+const BRAND_COLORS = ["#024731", "#007a36", "#aa0000", "#ae5e00"] as const
 const CARD_TITLE_CLASS = "!text-base leading-tight"
 
 export function StrapiEventsAndResearch({
@@ -225,7 +225,7 @@ function EventCard({ event }: { event: Event }) {
       {hasValidDate ? (
         <time
           dateTime={parsedDate.toISOString()}
-          className="text-primary-foreground flex size-16 shrink-0 flex-col items-center justify-center rounded-xl"
+          className="flex size-16 shrink-0 flex-col items-center justify-center rounded-xl text-white"
           style={{ backgroundColor: accentColor }}
         >
           <span className="text-xs font-bold tracking-[0.16em] uppercase">

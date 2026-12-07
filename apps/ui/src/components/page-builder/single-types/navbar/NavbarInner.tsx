@@ -32,12 +32,14 @@ export function NavbarInner({
 }) {
   const emergencyActionPlanHasDecorations =
     navbarData?.emergencyActionPlanLink?.decorations != null
+  const emergencyActionPlanIsSecondary =
+    navbarData?.emergencyActionPlanLink?.decorations?.variant === "secondary"
 
   return (
     <NavbarMobileProvider>
       <header className="backdrop-filter-fallback-background bg-background/60 sticky top-0 z-50 h-16 w-full shadow-sm backdrop-blur-md transition-colors duration-300">
         <div className="flex h-16 items-center">
-          <Container className="flex h-full items-center justify-between px-6">
+          <Container className="flex h-full items-center justify-between px-3 sm:px-6">
             {/* LEFT SIDE */}
             <div className="flex items-center gap-2">
               {/* Logo */}
@@ -76,7 +78,9 @@ export function NavbarInner({
                   className={cn(
                     "h-10 w-10 shrink-0 justify-center overflow-hidden rounded-[16px] bg-clip-padding px-2 py-1 text-center text-sm leading-tight font-normal break-words whitespace-normal no-underline shadow-sm xl:h-12 xl:w-[120px]",
                     !emergencyActionPlanHasDecorations &&
-                      "bg-brand-red hover:bg-brand-red/90 text-white hover:text-white"
+                      "bg-brand-red hover:bg-brand-red/90 text-white hover:text-white",
+                    emergencyActionPlanIsSecondary &&
+                      "hover:bg-secondary text-black hover:text-black dark:text-black dark:hover:text-black"
                   )}
                 >
                   <Cross

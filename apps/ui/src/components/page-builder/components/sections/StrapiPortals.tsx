@@ -39,6 +39,7 @@ function PortalRoleCoursesImage({
   const image = (
     <StrapiBasicImage
       component={component.coursesImage}
+      aria-hidden={Boolean(component.coursesImageLink)}
       className="mx-auto max-h-48 w-full object-contain"
     />
   )
@@ -50,6 +51,11 @@ function PortalRoleCoursesImage({
           component={component.coursesImageLink}
           className="mx-auto h-auto w-full justify-center p-0"
         >
+          <span className="sr-only">
+            {component.coursesImageLink.label?.trim() ||
+              component.coursesHeading?.trim() ||
+              "View courses"}
+          </span>
           {image}
         </StrapiLink>
       ) : (
@@ -243,7 +249,7 @@ export function StrapiPortals({
                     <StrapiLink
                       key={course.id ?? course.title}
                       component={course.link}
-                      className="group border-border bg-background h-auto min-h-20 w-full items-center justify-between rounded-xl border p-3.5 text-left transition-all hover:border-red-900 dark:hover:border-red-700"
+                      className="group border-border bg-background dark:bg-background dark:text-foreground h-auto min-h-20 w-full items-center justify-between rounded-xl border p-3.5 text-left transition-all hover:border-red-900 dark:hover:border-red-700"
                     >
                       <div className="min-w-0">
                         {course.audience ? (
@@ -255,7 +261,7 @@ export function StrapiPortals({
                           tag="p"
                           variant="medium"
                           fontWeight="semiBold"
-                          className="text-foreground mt-0.5 leading-tight break-words whitespace-normal"
+                          className="text-foreground dark:text-foreground mt-0.5 leading-tight break-words whitespace-normal"
                         >
                           {course.title}
                         </Typography>

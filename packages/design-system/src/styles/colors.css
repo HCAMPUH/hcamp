@@ -12,7 +12,7 @@
     --color-secondary: #009a44; /*oklch(0.269 0 0);*/
     --color-secondary-foreground: oklch(0.985 0 0);
     --color-muted: oklch(0.269 0 0);
-    --color-muted-foreground: oklch(0.708 0 0);
+    --color-muted-foreground: #cbd5e1;
     --color-accent: #012d20; /*#0b3a2b;*/ /*oklch(0.269 0 0);*/
     --color-accent-foreground: oklch(0.985 0 0);
     --color-destructive: #c8c372; /*oklch(0.704 0.191 22.216);*/

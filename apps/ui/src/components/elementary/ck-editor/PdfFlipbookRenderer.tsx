@@ -88,6 +88,10 @@ class FlipbookErrorBoundary extends Component<
   FlipbookErrorBoundaryProps,
   FlipbookErrorBoundaryState
 > {
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
   constructor(props: {
     readonly children: ReactNode
     readonly fallback: ReactNode
@@ -95,10 +99,6 @@ class FlipbookErrorBoundary extends Component<
   }) {
     super(props)
     this.state = { hasError: false }
-  }
-
-  static getDerivedStateFromError() {
-    return { hasError: true }
   }
 
   componentDidCatch(error: Error, _errorInfo: ErrorInfo) {
@@ -261,7 +261,7 @@ function PdfFlipbookInstance({ pdfUrl }: { readonly pdfUrl: string }) {
         type="button"
         className="ck-pdf-flipbook-thumbnail"
         onClick={activateFlipbook}
-        aria-label="Open PDF flipbook in fullscreen"
+        aria-label="View PDF flipbook in fullscreen"
         disabled={isClosing}
         hidden={isActivated}
       >

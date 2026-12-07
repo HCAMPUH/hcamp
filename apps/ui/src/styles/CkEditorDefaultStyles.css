@@ -583,6 +583,14 @@ html[data-a11y-custom-colors="1"] .ck-pdf-flipbook-fullscreen:fullscreen {
   color: #8db4ff !important;
 }
 
+.dark .ck-content table[style*="color:rgb(0, 0, 0)"] {
+  color: var(--color-foreground) !important;
+}
+
+.dark .ck-content [style*="color:lab(35.633701"] {
+  color: var(--color-foreground) !important;
+}
+
 .ck-content code {
   background-color: hsla(0, 0%, 78%, 0.3);
   border-radius: 2px;

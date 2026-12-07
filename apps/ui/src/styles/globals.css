@@ -121,7 +121,7 @@
     @apply border-gray-300 outline-purple-500/50;
   }
   body {
-    @apply text-foreground;
+    @apply bg-background text-foreground;
   }
 }
 

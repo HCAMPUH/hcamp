@@ -30,14 +30,14 @@ export function StrapiImageWithCTAButton({
             {component.title}
           </h2>
           {component.subText && (
-            <p className="mb-6 font-light text-gray-500 md:text-lg dark:text-gray-400">
+            <p className="mb-6 font-light text-gray-500 md:text-lg dark:text-gray-300">
               {component.subText}
             </p>
           )}
 
           <StrapiLink
             component={component.link}
-            className="focus:ring-primary-300 bg-primary inline-flex items-center justify-center rounded-lg px-5 py-3 text-center text-base font-medium text-white focus:ring-4"
+            className="focus:ring-primary-300 bg-primary text-primary-foreground inline-flex items-center justify-center rounded-lg px-5 py-3 text-center text-base font-medium focus:ring-4"
           />
         </div>
       </Container>

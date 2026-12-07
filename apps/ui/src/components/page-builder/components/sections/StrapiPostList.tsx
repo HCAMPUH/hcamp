@@ -10,7 +10,7 @@ import { fetchAllPosts } from "@/lib/strapi-api/content/server"
 import { formatStrapiMediaUrl } from "@/lib/strapi-helpers"
 import type { PageBuilderComponentProps } from "@/types/general"
 
-const BRAND_COLORS = ["#024731", "#008751", "#aa0000", "#ae5e00"] as const
+const BRAND_COLORS = ["#024731", "#007a36", "#aa0000", "#ae5e00"] as const
 
 export async function StrapiPostList({
   component,
@@ -57,9 +57,9 @@ export async function StrapiPostList({
                     </div>
                   ) : null}
                   <div className="flex flex-1 flex-col items-start gap-4 p-5">
-                    <h4 className="text-foreground w-full min-w-0 text-left text-2xl leading-tight font-semibold wrap-break-word">
+                    <h3 className="text-foreground w-full min-w-0 text-left text-2xl leading-tight font-semibold wrap-break-word">
                       {post.title}
-                    </h4>
+                    </h3>
                     {post.excerpt ? (
                       <p className="text-muted-foreground w-full min-w-0 text-left text-base leading-relaxed wrap-break-word">
                         {post.excerpt}
@@ -141,7 +141,7 @@ function PostDate({
       className="flex size-16 shrink-0 flex-col items-center justify-center rounded-xl leading-none text-white shadow-sm"
       style={{ backgroundColor: color }}
     >
-      <span className="text-xs font-bold tracking-[0.16em] text-white/70">
+      <span className="text-xs font-bold tracking-[0.16em] text-white">
         {month}
       </span>
       <span className="mt-1 text-2xl font-bold">{day}</span>
