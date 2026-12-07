@@ -18,7 +18,7 @@ packages/design-system
 src/
   styles.css                  # Tailwind source entry point
   fonts.css                   # Shared local @font-face declarations
-  fonts/                      # Roboto WOFF2 files and provenance
+  fonts/                      # Inter WOFF2 file and OFL license
   styles/
     colors.css                # Color tokens and dark-mode overrides
     theme.css                 # Remaining design tokens
@@ -44,7 +44,7 @@ Run `pnpm --filter @repo/design-system dev` to watch source styles and regenerat
 
 ## Application Imports
 
-- **Next.js:** `apps/ui/src/styles/globals.css` imports `@repo/design-system/source-styles.css`. This resolves to `src/styles.css`, so the app's Tailwind pipeline receives the shared tokens and custom utilities. The entry imports Tailwind, local font declarations, colors, theme, shared rules, and typography. The frontend loads Roboto through `next/font/local` using the same source files and attaches its variable to `<html>`. The shared `--font-sans` token uses that variable with a `"Roboto"` fallback for Strapi, following the AxiCom shared-theme pattern.
+- **Next.js:** `apps/ui/src/styles/globals.css` imports `@repo/design-system/source-styles.css`. This resolves to `src/styles.css`, so the app's Tailwind pipeline receives the shared tokens and custom utilities. The entry imports Tailwind, local font declarations, colors, theme, shared rules, and typography. The frontend loads Inter through `next/font/local` and attaches its variable to `<html>`. Strapi's CKEditor uses the same Inter font through the shared stylesheet's local `@font-face`.
 - **Strapi admin:** `apps/strapi/src/admin/app.tsx` imports `@repo/design-system/styles.css`, which resolves to compiled `dist/styles.css`.
 - **CKEditor:** `apps/strapi/src/admin/ckeditor/configs.ts` imports the color and font-size JSON exports and `styles-strapi.json`. The latter contains serialized editor CSS without `@font-face` declarations. Font URLs are handled by the Strapi admin CSS import, so they can be rewritten by Vite.
 - **TipTap:** `apps/strapi/config/plugins/tiptap.ts` imports the color JSON export and reads the generated `tiptap-theme.css` export when configuring the editor.

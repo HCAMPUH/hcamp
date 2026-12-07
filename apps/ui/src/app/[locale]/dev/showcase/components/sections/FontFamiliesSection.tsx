@@ -9,8 +9,8 @@ function FontFamiliesSection() {
         <Typography variant="heading6">Typography showcase example</Typography>
       </ManualItem>
       <Typography variant="small">
-        Inter is the primary font for UI and body text. Source Serif 4 is used
-        for headings and long-form web content. Both are Google Fonts.
+        Inter is used for all frontend text, including headings, body copy, and
+        long-form content.
       </Typography>
     </div>
   )

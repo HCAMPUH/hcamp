@@ -17,11 +17,10 @@ import TrackingScripts from "@/components/providers/TrackingScripts"
 import { Toaster } from "@/components/ui/sonner"
 import { debugStaticParams } from "@/lib/build"
 import { getEnvVar } from "@/lib/env-vars"
-import { fontInter, fontSourceSerif } from "@/lib/fonts"
+import { fontInter } from "@/lib/fonts"
 import { getRootTitleMetadata } from "@/lib/metadata/defaults"
 import { isValidLocale, routing } from "@/lib/navigation"
 import { fetchGlobalMetadata } from "@/lib/strapi-api/content/server"
-import { cn } from "@/lib/styles"
 
 export function generateStaticParams() {
   const locales = routing.locales.map((locale) => ({ locale }))
@@ -111,12 +110,7 @@ export default async function RootLayout({
        `}
         </Script>
       </head>
-      <body
-        className={cn(
-          "min-h-screen font-sans antialiased",
-          fontSourceSerif.variable
-        )}
-      >
+      <body className="min-h-screen font-sans antialiased">
         <TrackingScripts />
         <AccessibilityWidget widgetId={getEnvVar("WELCOMING_WEB_WIDGET_ID")} />
         <ServerProviders>

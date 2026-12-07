@@ -74,7 +74,7 @@ Keep typography class names consistent with [Typography](/docs/design-system/typ
 
 CKEditor style-menu previews use `.ck .ck-style-grid__button__preview .typo-*` selectors for each typography variant, following the AxiCom pattern. Each typography utility applies the shared font family through `font-sans`. Include these selectors when adding variants so the style menu displays the same typography rules as editor content.
 
-Both editors use local Roboto through `packages/design-system/src/fonts.css`, included in the compiled CSS imported by `apps/strapi/src/admin/app.tsx`. The build copies font files to `dist/fonts` so Vite can resolve their URLs. CKEditor's serialized CSS excludes `@font-face` rules; those declarations reach the admin through the CSS import.
+Both editors use local Inter through `packages/design-system/src/fonts.css`, included in the compiled CSS imported by `apps/strapi/src/admin/app.tsx`. The build copies the font to `dist/fonts` so Vite can resolve its URL. CKEditor's serialized CSS excludes `@font-face` rules; the declaration reaches the admin through the CSS import.
 
 ## CKEditor Config
 

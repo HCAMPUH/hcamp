@@ -2,7 +2,8 @@
   --radius: 0.5rem;
 
   /* Tailwind v4 config */
-  --font-sans: var(--font-roboto, "Roboto"), sans-serif;
+  --font-sans: var(--font-inter, "Inter"), sans-serif;
+  --font-serif: var(--font-inter, "Inter"), sans-serif;
   --spacing: 0.25rem;
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;

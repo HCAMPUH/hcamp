@@ -76,7 +76,7 @@ Import the shared source entry from `apps/ui/src/styles/globals.css`:
 @import "@repo/design-system/source-styles.css";
 ```
 
-`apps/ui/src/lib/fonts.ts` loads the shared Roboto files through `next/font/local`. The root layout attaches `fontRoboto.variable` to `<html>`, where the shared theme resolves `--font-sans: var(--font-roboto, "Roboto"), sans-serif`. Strapi uses the `"Roboto"` fallback because the Next.js variable is absent. See [Typography](/docs/design-system/typography#font-imports) for the complete setup.
+`apps/ui/src/lib/fonts.ts` loads Inter through `next/font/local`. The root layout attaches `fontInter.variable` to `<html>`, where the shared theme resolves both sans-serif and serif tokens to Inter. Strapi does not define `--font-inter`, so the tokens use the local Inter face loaded from `packages/design-system/src/fonts.css`. See [Typography](/docs/design-system/typography#font-imports) for the complete setup.
 
 Use `@repo/design-system/styles.css` only when a consumer needs compiled CSS instead of Tailwind source theme directives.
 
@@ -202,7 +202,7 @@ Important exports:
 | `@repo/design-system/colors.css`               | Color tokens and dark-mode overrides.       |
 | `@repo/design-system/typography.css`           | Typography utilities and rich text styles.  |
 | `@repo/design-system/shared.css`               | Shared editor rules.                        |
-| `@repo/design-system/fonts.css`                | Local Roboto font declarations.             |
+| `@repo/design-system/fonts.css`                | Local Inter font declaration for Strapi.    |
 | `@repo/design-system/styles.css`               | Compiled CSS.                               |
 | `@repo/design-system/styles-strapi.json`       | Serialized CSS for Strapi admin injection.  |
 | `@repo/design-system/ck-color-config.json`     | CKEditor color config.                      |
