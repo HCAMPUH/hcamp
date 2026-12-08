@@ -9,12 +9,12 @@ module.exports = {
     {
       name: "hcamp-frontend",
       cwd: "/var/www/",
-      // script: ".next/standalone/apps/ui/server.js",
       script: "pnpm",
       args: "start:ui",
       env: {
         NODE_ENV: "production",
         PORT: 3000,
+        NEXT_OUTPUT: "standalone",
       },
     },
   ],

@@ -9,7 +9,7 @@
     "lint": "eslint -c ./eslint.config.mjs './**/*.{js,ts,jsx,tsx,cjs,mjs}'",
     "lint:fix": "pnpm lint --fix",
     "preview": "next build && pnpm start",
-    "start": "if [ -f .next/standalone/server.js ]; then node .next/standalone/server.js; else next start; fi",
+    "start": "if [ -f .next/standalone/server.js ]; then node .next/standalone/server.js; elif [ \"$NEXT_OUTPUT\" = \"standalone\" ]; then echo 'Error: standalone output is configured but .next/standalone/server.js is missing. Build the UI with NEXT_OUTPUT=standalone and deploy the standalone output.' >&2; exit 1; else next start; fi",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit"
