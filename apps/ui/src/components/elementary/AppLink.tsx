@@ -34,6 +34,7 @@ export function AppLink({
   const combinedClassName = cn(
     "group flex flex-row items-center gap-2",
     buttonVariants({ variant, size }),
+    variant === "link" && "font-semibold",
     className
   )
 

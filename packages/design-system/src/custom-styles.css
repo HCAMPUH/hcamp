@@ -16,6 +16,7 @@
 .ck-editor-rich-text-blog a {
   color: var(--color-link) !important;
   text-decoration-line: none;
+  font-weight: 600;
 }
 
 .ck-editor-rich-text-page a:hover,

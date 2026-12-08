@@ -19,6 +19,7 @@
 .ck-content a {
   color: var(--color-link) !important;
   text-decoration-line: none;
+  font-weight: 600;
 }
 
 .ck-content a:hover,
