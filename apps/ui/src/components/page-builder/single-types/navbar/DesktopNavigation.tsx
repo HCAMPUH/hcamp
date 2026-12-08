@@ -29,13 +29,19 @@ export function DesktopNavigation({ navbarItems }: DesktopNavigationProps) {
               {item.isCategoryLink && item.link ? (
                 <StrapiLink
                   component={item.link}
-                  className={cn(navigationMenuTriggerStyle(), "text-primary")}
+                  className={cn(
+                    navigationMenuTriggerStyle(),
+                    "text-primary font-semibold"
+                  )}
                 >
                   {item.link.label}
                 </StrapiLink>
               ) : hasSubItems ? (
                 <NavigationMenuTrigger
-                  className={cn(navigationMenuTriggerStyle(), "text-primary")}
+                  className={cn(
+                    navigationMenuTriggerStyle(),
+                    "text-primary font-semibold"
+                  )}
                 >
                   {item.label}
                 </NavigationMenuTrigger>
@@ -48,7 +54,10 @@ export function DesktopNavigation({ navbarItems }: DesktopNavigationProps) {
                   <ul>
                     {item?.categoryItems?.map((subItem) => (
                       <li key={subItem.id} className="list-none">
-                        <StrapiLink component={subItem} />
+                        <StrapiLink
+                          component={subItem}
+                          className="font-semibold"
+                        />
                       </li>
                     ))}
                   </ul>

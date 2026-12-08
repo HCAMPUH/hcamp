@@ -97,7 +97,11 @@ export function NavbarInner({
                   <LocaleSwitcher locale={locale} /> */}
                 {/* <div className="flex h-8 w-px flex-1 bg-black/70" /> */}
                 {navbarData?.primaryButtons?.map((button) => (
-                  <StrapiLink key={button.id} component={button} />
+                  <StrapiLink
+                    key={button.id}
+                    component={button}
+                    className="font-semibold"
+                  />
                 ))}
               </div>
               <div className="lg:hidden">

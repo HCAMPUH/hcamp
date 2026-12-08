@@ -86,7 +86,7 @@ export function MobileNavigation({
                   <StrapiLink
                     component={{ ...item.link }}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-17 w-full items-center justify-between px-6 py-5 text-lg"
+                    className="flex min-h-17 w-full items-center justify-between px-6 py-5 text-lg font-semibold"
                   >
                     {item.link.label}
                   </StrapiLink>
@@ -94,7 +94,7 @@ export function MobileNavigation({
                   <Button
                     variant="ghost"
                     onClick={() => setActiveItem(item)}
-                    className="text-primary hover:text-primary flex h-17 w-full items-center justify-between px-6 py-5 text-lg"
+                    className="text-primary hover:text-primary flex h-17 w-full items-center justify-between px-6 py-5 text-lg font-semibold"
                   >
                     {item.label}
                     <ChevronRight className="mx-2.5 flex size-5 shrink-0" />
@@ -115,7 +115,7 @@ export function MobileNavigation({
               key={subItem.id}
               component={subItem}
               onClick={() => setOpen(false)}
-              className="flex min-h-18 w-full items-center justify-between px-6 py-5 text-lg"
+              className="flex min-h-18 w-full items-center justify-between px-6 py-5 text-lg font-semibold"
             />
           ))}
       </div>
@@ -133,7 +133,7 @@ export function MobileNavigation({
                 key={button.id}
                 component={button}
                 onClick={() => setOpen(false)}
-                className="w-full"
+                className="w-full font-semibold"
               />
             ))}
           </div>
