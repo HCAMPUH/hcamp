@@ -80,7 +80,7 @@ export function StrapiLeadership({
               <TabsContent
                 key={category.id ?? index}
                 value={`category-${index}`}
-                className="min-w-0 md:col-start-2 md:row-start-1"
+                className="min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current focus-visible:outline-solid md:col-start-2 md:row-start-1"
               >
                 {hasImage ? (
                   <div
