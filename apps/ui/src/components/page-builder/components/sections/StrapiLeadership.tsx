@@ -85,7 +85,7 @@ export function StrapiLeadership({
                 {hasImage ? (
                   <div
                     className={cn(
-                      "relative isolate overflow-hidden rounded-xl",
+                      "relative isolate overflow-hidden",
                       hasText ? "min-h-56 p-6 sm:p-8" : "aspect-[16/7]"
                     )}
                   >
