@@ -2,14 +2,14 @@ module.exports = {
   apps: [
     {
       name: "hcamp-backend",
-      cwd: "/var/www/",
+      cwd: "/home/ubuntu/hcamp",
       script: "pnpm",
       interpreter: "none",
       args: "start:strapi",
     },
     {
       name: "hcamp-frontend",
-      cwd: "/var/www/",
+      cwd: "/home/ubuntu/hcamp",
       script: "pnpm",
       interpreter: "none",
       args: "start:ui",
