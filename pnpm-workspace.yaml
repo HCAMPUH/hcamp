@@ -67,6 +67,13 @@ minimumReleaseAgeExclude:
 
 overrides:
   page-flip: workspace:*
+  # Keep peer ranges aligned with versions supported by this workspace.
+  "eslint:peer": ^10.0.0
+  "react:peer": ">=18 <20"
+  "react-dom:peer": ">=18 <20"
+  "styled-components:peer": ">=6.0.0 <7"
+  "typescript:peer": ">=5.4.0 <6"
+  "zod:peer": ">=3.25.67 <5"
   # Transitive-only security bumps. None of these is a direct dependency of a
   # workspace package, so they can only be raised through an override:
   #   postcss   - restricts previous-source-map loading to the `opts.from`
@@ -203,14 +210,6 @@ packageExtensions:
       codemirror:
         optional: true
 
-peerDependencyRules:
-  allowedVersions:
-    eslint: ^10.0.0
-    react: ">=18 <20"
-    react-dom: ">=18 <20"
-    styled-components: ">=6.0.0 <7"
-    typescript: ">=5.4.0 <6"
-    zod: ">=3.25.67 <5"
 patchedDependencies:
 skills:
   dirs:
