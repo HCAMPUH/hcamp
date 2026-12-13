@@ -15,6 +15,7 @@ module.exports = {
       args: "start:ui",
       env: {
         NODE_ENV: "production",
+        APP_ENV: "production",
         PORT: 3000,
       },
     },
