@@ -6,7 +6,7 @@ import { uploadConfig } from "./plugins/upload"
 export default ({ env }) => {
   return {
     "config-sync": {
-      enabled: true,
+      enabled: false,
     },
 
     "color-picker": {

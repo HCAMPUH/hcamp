@@ -5,7 +5,7 @@ import colorConfig from "@repo/design-system/tiptap-color-config.json"
 
 export function tipTapEditorConfig() {
   return {
-    enabled: true,
+    enabled: false,
     config: {
       presets: {
         everything: {
