@@ -18,40 +18,79 @@ export const removeEmptyImagesFromContent = (content?: string | null): string =>
  * Converts CKEditor PDF flipbook objects into mount points for the React viewer.
  * The second replacement keeps older media-library link output compatible.
  */
-export const transformFlipbookElements = (content?: string | null): string =>
-  content
-    ?.replaceAll(
-      /<figure\b([^>]*\bclass\s*=\s*(["'])[^"']*\bflipbook\b[^"']*\2[^>]*)>[\s\S]*?<\/figure>/gi,
-      (match, attributes: string) => {
-        const pdfUrl = attributes.match(
-          /\bdata-flipbook-pdf\s*=\s*(["'])(.*?)\1/i
-        )?.[2]
+export const transformFlipbookElements = (content?: string | null): string => {
+  if (!content) return ""
 
-        const normalizedPdfUrl = normalizeFlipbookUrl(pdfUrl)
-        if (!normalizedPdfUrl) return match
+  const transformedFigures = content.replaceAll(
+    /<figure\b([^>]*\bclass\s*=\s*(["'])[^"']*\bflipbook\b[^"']*\2[^>]*)>[\s\S]*?<\/figure>/gi,
+    (match, attributes: string) => {
+      const pdfUrl = attributes.match(
+        /\bdata-flipbook-pdf\s*=\s*(["'])(.*?)\1/i
+      )?.[2]
 
-        return `<figure${attributes}><div class="ck-flipbook-renderer" data-flipbook-pdf="${escapeAttribute(normalizedPdfUrl)}"></div></figure>`
-      }
-    )
-    .replaceAll(
-      /<a\b([^>]*\bhref\s*=\s*(["'])(.*?)\2[^>]*)>([\s\S]*?)<\/a>/gi,
-      (
-        match,
-        attributes: string,
-        _quote: string,
-        href: string,
-        label: string
-      ) => {
-        const isFlipbookLink =
-          /\bck-flipbook-placeholder\b/i.test(attributes) ||
-          /open\s+pdf\s+flipbook/i.test(label)
+      const normalizedPdfUrl = normalizeFlipbookUrl(pdfUrl)
+      if (!normalizedPdfUrl) return match
 
-        const normalizedPdfUrl = normalizeFlipbookUrl(href)
-        if (!isFlipbookLink || !normalizedPdfUrl) return match
+      return `<figure${attributes}><div class="ck-flipbook-renderer" data-flipbook-pdf="${escapeAttribute(normalizedPdfUrl)}"></div></figure>`
+    }
+  )
 
-        return `<figure class="flipbook" data-flipbook-pdf="${escapeAttribute(normalizedPdfUrl)}"><div class="ck-flipbook-renderer" data-flipbook-pdf="${escapeAttribute(normalizedPdfUrl)}"></div></figure>`
-      }
-    ) || ""
+  return transformLegacyFlipbookLinks(transformedFigures)
+}
+
+function transformLegacyFlipbookLinks(content: string): string {
+  const anchorTagPattern = /<\/?a\b[^>]*>/gi
+  let cursor = 0
+  let openingAnchor: { start: number; tagEnd: number; tag: string } | undefined
+  let result = ""
+
+  for (const tagMatch of content.matchAll(anchorTagPattern)) {
+    const tag = tagMatch[0]
+    const tagStart = tagMatch.index
+    const tagEnd = tagStart + tag.length
+
+    if (tag.startsWith("</")) {
+      if (!openingAnchor) continue
+
+      const anchor = content.slice(openingAnchor.start, tagEnd)
+      const label = content.slice(openingAnchor.tagEnd, tagStart)
+      result += content.slice(cursor, openingAnchor.start)
+      result += replaceLegacyFlipbookLink(anchor, openingAnchor.tag, label)
+      cursor = tagEnd
+      openingAnchor = undefined
+    } else if (!openingAnchor) {
+      openingAnchor = { start: tagStart, tagEnd, tag }
+    }
+  }
+
+  return result + content.slice(cursor)
+}
+
+function replaceLegacyFlipbookLink(
+  anchor: string,
+  openingTag: string,
+  label: string
+): string {
+  const attributes = openingTag.slice(2, -1)
+  const hrefAttribute = /\bhref\s*=\s*(["'])/i.exec(openingTag)
+  if (!hrefAttribute?.[1]) return anchor
+
+  const quote = hrefAttribute[1]
+  const valueStart = hrefAttribute.index + hrefAttribute[0].length
+  const valueEnd = openingTag.indexOf(quote, valueStart)
+  if (valueEnd === -1) return anchor
+
+  const isFlipbookLink =
+    /\bck-flipbook-placeholder\b/i.test(attributes) ||
+    /open\s+pdf\s+flipbook/i.test(label)
+  const normalizedPdfUrl = normalizeFlipbookUrl(
+    openingTag.slice(valueStart, valueEnd)
+  )
+
+  if (!isFlipbookLink || !normalizedPdfUrl) return anchor
+
+  return `<figure class="flipbook" data-flipbook-pdf="${escapeAttribute(normalizedPdfUrl)}"><div class="ck-flipbook-renderer" data-flipbook-pdf="${escapeAttribute(normalizedPdfUrl)}"></div></figure>`
+}
 
 const youtubeHosts = new Set([
   "www.youtube.com",
@@ -205,7 +244,7 @@ function getVideoDetails(value: string): null | {
 
     return videoId
       ? {
-          embedUrl: `https://player.vimeo.com/video/${videoId}`,
+          embedUrl: `https://player.vimeo.com/video/${videoId}?texttrack=en-x-autogen`,
           thumbnailUrl: `/api/vimeo-thumbnail?video=${videoId}`,
           provider: "Vimeo",
         }

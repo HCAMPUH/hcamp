@@ -193,6 +193,8 @@ function getPlaybackUrl(videoUrl: string, autoplay = true) {
     url.searchParams.set("mute", "1")
     url.searchParams.set("enablejsapi", "1")
     url.searchParams.set("origin", window.location.origin)
+  } else if (url.hostname === "player.vimeo.com") {
+    url.searchParams.set("texttrack", "en-x-autogen")
   }
 
   return url.href

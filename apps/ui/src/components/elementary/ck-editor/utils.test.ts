@@ -105,7 +105,9 @@ describe("transformOembedElements", () => {
       transformOembedElements(
         '<oembed url="https://vimeo.com/123456"></oembed>'
       )
-    ).toContain('data-video-embed="https://player.vimeo.com/video/123456"')
+    ).toContain(
+      'data-video-embed="https://player.vimeo.com/video/123456?texttrack=en-x-autogen"'
+    )
     expect(
       transformOembedElements(
         '<oembed url="https://vimeo.com/123456"></oembed>'
