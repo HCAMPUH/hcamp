@@ -85,12 +85,7 @@ export function StrapiBasicImage({
     className,
     src,
     alt,
-    ...(component?.decorative
-      ? {
-          "aria-hidden": true as const,
-          role: "presentation" as const,
-        }
-      : undefined),
+    ...(component?.decorative && { "aria-hidden": true as const }),
     ...restImgProps,
     ...(useFill ? { fill: true as const } : { width, height }),
     // Keep visual sizing in Tailwind classes by default.
