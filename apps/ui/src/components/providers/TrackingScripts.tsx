@@ -37,7 +37,7 @@ function TrackingScripts() {
   return (
     <>
       <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-97KMXTDRGC"
+        src="https://www.googletagmanager.com/gtag/js?id=G-G1HZ5Y38SF"
         strategy="afterInteractive"
       />
       <TrackingScriptWrapper
@@ -46,7 +46,7 @@ function TrackingScripts() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', 'G-97KMXTDRGC');
+          gtag('config', 'G-G1HZ5Y38SF');
         `}
         scriptOptions={{ strategy: "afterInteractive" }}
       />
