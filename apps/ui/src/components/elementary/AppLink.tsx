@@ -75,7 +75,7 @@ export function AppLink({
       <Link
         href={formattedHref}
         {...props}
-        target={openInNewTab ? "_blank" : ""}
+        target={openInNewTab ? "_blank" : "_self"}
         rel={openInNewTab ? "noopener" : ""}
         className={combinedClassName}
       >
@@ -87,7 +87,7 @@ export function AppLink({
   return (
     <a
       href={formattedHref}
-      target={openInNewTab ? "_blank" : ""}
+      target={openInNewTab ? "_blank" : "_self"}
       rel={openInNewTab ? "noopener noreferrer" : ""}
       className={combinedClassName}
     >
