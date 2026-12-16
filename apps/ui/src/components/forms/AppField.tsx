@@ -64,7 +64,7 @@ export function AppField({
                       ? sanitizePasswordInput(value)
                       : sanitizeTextInput(value, {
                           maxLength: nativeProps.maxLength,
-                          trim: true,
+                          trim: false,
                         })
 
                   if (nativeProps.type === "number") {

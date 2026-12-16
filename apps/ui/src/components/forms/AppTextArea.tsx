@@ -58,7 +58,7 @@ export function AppTextArea({
                   field.onChange(
                     sanitizeTextInput(event.target.value, {
                       maxLength: nativeProps.maxLength,
-                      trim: true,
+                      trim: false,
                     })
                   )
                 }}
