@@ -24,7 +24,7 @@
 }
 
 @utility typo-p-medium {
-  @apply mb-0.5 font-sans text-sm font-normal;
+  @apply mb-0.5 font-sans text-base font-normal;
 }
 
 @utility typo-p-large {
@@ -141,7 +141,7 @@
 
 .ck-editor-ui li,
 .ck-editor__main .ck-content li {
-  @apply font-sans text-sm font-normal;
+  @apply font-sans text-base font-normal;
 }
 
 .ck-editor-ui .typo-p-large,
