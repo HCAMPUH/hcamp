@@ -62,7 +62,7 @@ export function PledgeContent({
         <div className="flex flex-col space-y-6 lg:col-span-7">
           <div>
             {eyebrow ? (
-              <div className="bg-brand-gold-soft text-brand-gold-muted dark:bg-brand-gold-muted/20 mb-2 inline-flex rounded-full px-3 py-1 text-xs font-extrabold uppercase dark:text-yellow-200">
+              <div className="bg-brand-amber-background text-brand-amber-foreground mb-2 inline-flex rounded-full px-3 py-1 text-xs font-extrabold uppercase">
                 {eyebrow}
               </div>
             ) : null}

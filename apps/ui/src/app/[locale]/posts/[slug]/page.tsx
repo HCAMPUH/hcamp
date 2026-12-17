@@ -30,14 +30,17 @@ export async function generateMetadata({
     return {}
   }
 
-  return (
-    (await getMetadataFromStrapi({
-      fullPath: `/posts/${slug}`,
-      slug,
-      locale: locale as Locale,
-      uid: "api::post.post",
-    })) ?? {}
-  )
+  const metadata = await getMetadataFromStrapi({
+    fullPath: `/posts/${slug}`,
+    slug,
+    locale: locale as Locale,
+    uid: "api::post.post",
+  })
+
+  return {
+    ...metadata,
+    title: metadata?.title ?? post.title,
+  }
 }
 
 export default async function PostPage({
